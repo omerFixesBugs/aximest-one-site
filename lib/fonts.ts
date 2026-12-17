@@ -9,6 +9,8 @@ export const outfit = Outfit({
 });
 
 // Self-hosted so we can set size-adjust and the brief's unicode-range (next/font/google can't).
+// Two identical instances (font options must be literals): /bn preloads it to avoid layout shift,
+// English pages fetch it lazily, only for the ৳ sign.
 export const hind = localFont({
   src: [
     { path: "../assets/fonts/hind-siliguri-bengali-400.woff2", weight: "400" },
@@ -18,7 +20,7 @@ export const hind = localFont({
   variable: "--font-hind",
   display: "swap",
   adjustFontFallback: false,
-  preload: false, // only fetched when Bengali glyphs (incl. ৳) are on the page
+  preload: false,
   declarations: [
     { prop: "size-adjust", value: "108.5%" },
     { prop: "unicode-range", value: "U+0980-09FF, U+0964-0965, U+200C-200D, U+25CC" },

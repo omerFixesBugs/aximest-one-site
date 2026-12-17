@@ -16,7 +16,7 @@ export function PlanCards({ locale: l }: { locale: Locale }) {
             <h3 className="text-[22px] font-medium">{p.name}</h3>
             {p.priceBDT === null ? (
               <>
-                <p className="mt-6 text-[40px] leading-tight font-light tracking-[-0.04em] md:text-[46px]">{c.pricing.ask}</p>
+                <p className="ask mt-6">{c.pricing.ask}</p>
                 <p className={`mt-2 ${i === 1 ? "text-white/90" : "text-fg-2"}`}>{c.pricing.askNote}</p>
               </>
             ) : (

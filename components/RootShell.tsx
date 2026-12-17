@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/app/globals.css";
-import { hind, outfit } from "@/lib/fonts";
 import { site } from "@/site.config";
 import Enhance from "./Enhance";
 
@@ -40,9 +39,9 @@ const jsonLd = {
   ],
 };
 
-export default function RootShell({ locale, children }: { locale: "en" | "bn"; children: ReactNode }) {
+export default function RootShell({ locale, fonts, children }: { locale: "en" | "bn"; fonts: string; children: ReactNode }) {
   return (
-    <html lang={locale} className={`${outfit.variable} ${hind.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={fonts} suppressHydrationWarning>
       <body>
         {/* Runs before content paints, so reveal-hidden state never flashes. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

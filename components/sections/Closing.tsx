@@ -78,7 +78,7 @@ export function FinalCta({ locale: l }: { locale: Locale }) {
         </div>
         <p className="mt-6 text-dark-fg-2">
           {c.final.whatsapp}{" "}
-          <a href={waLink(site.whatsappMessage[l])} className="tnum text-dark-fg underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+          <a href={waLink(site.whatsappMessage[l])} className="tnum inline-flex min-h-11 items-center text-dark-fg underline underline-offset-4" target="_blank" rel="noopener noreferrer">
             {waDisplay}
           </a>
         </p>
