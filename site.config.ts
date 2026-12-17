@@ -5,11 +5,14 @@ export const site = {
   url: "https://aximestone.com",
   appUrl: "https://app.aximestone.com",
   signInPath: "/login",
+  // The "Start a demo" form posts its fields (business, name, phone, type, outlets, email, lang)
+  // here. Empty → the form opens WhatsApp with the details filled in.
+  demoUrl: "",
   signupLive: false,            // true → CTAs become "Start free trial" → appUrl + "/signup"
-  whatsapp: "8801XXXXXXXXX",    // Omer fills in; used for wa.me links
+  whatsapp: "8801716222093",    // used for wa.me links
   whatsappMessage: { en: "Hi, I'd like a demo of Aximest One.", bn: "আসসালামু আলাইকুম, Aximest One-এর ডেমো দেখতে চাই।" },
-  phone: "+880 1XXX-XXXXXX",
-  email: "hello@aximestone.com",  // Omer confirms
+  phone: "+880 1716-222093",
+  email: "aximestone@gmail.com",
   address: { en: "", bn: "" },
   facebook: "",
   trialDays: null as number | null,
@@ -19,8 +22,8 @@ export const site = {
     { id: "growth",  name: "Growth",  priceBDT: null as number | null, period: "month", points: { en: [] as string[], bn: [] as string[] }, modules: [] as string[] },
   ],
   legal: { terms: "", privacy: "" },  // empty → links hidden
-  // "live" = available today. "early" = shown everywhere with the Early access tag and a
-  // "Join early access" button. Omer flips one word when a module or industry ships.
+  // "live" = available today. "early" = gets a "Join early access" link (no tag is shown).
+  // Omer flips one word when a module or industry ships.
   // icon: a lucide-react icon name (mapped in components/icons.tsx).
   modules: [
     // Sell

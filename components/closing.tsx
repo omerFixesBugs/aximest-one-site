@@ -156,7 +156,7 @@ export function FinalCta({ locale: l }: { locale: Locale }) {
   const c = content(l);
   const cta = primaryCta(l);
   return (
-    <section id="demo" className="relative isolate overflow-hidden bg-ink-0 py-[clamp(120px,16vw,280px)]" aria-labelledby="final-title">
+    <section id="demo" className="noir relative isolate overflow-hidden py-[clamp(120px,16vw,280px)]" aria-labelledby="final-title">
       <div aria-hidden="true" className="absolute top-1/2 left-1/2 -z-10 aspect-[78/90] h-[min(120vw,1100px)] -translate-x-1/2 -translate-y-1/2 md:left-[72%]">
         <div className="absolute inset-[-10%] bg-[radial-gradient(closest-side,rgb(91_92_246/0.22),transparent)]" />
         <svg viewBox="2 4 78 90" className="absolute inset-0 h-full w-full opacity-40">

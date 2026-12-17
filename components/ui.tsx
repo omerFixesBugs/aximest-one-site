@@ -29,8 +29,6 @@ export function LinkArrow({ href, children, className = "" }: { href: string; ch
   );
 }
 
-export const EarlyTag = ({ l }: { l: Locale }) => <span className="tag tag-early">{content(l).tag.early}</span>;
-export const ReadyTag = ({ l }: { l: Locale }) => <span className="tag tag-ready">{content(l).tag.ready}</span>;
 
 /** "Join early access" link for an early module; nothing for a live one. */
 export function EarlyJoin({ l, m, className = "" }: { l: Locale; m: Pick<Module, "status" | "name">; className?: string }) {
@@ -42,8 +40,14 @@ export function EarlyJoin({ l, m, className = "" }: { l: Locale; m: Pick<Module,
   );
 }
 
+/** White lockup on dark, black on light (CSS picks one: .on-dark / .on-light). */
 export function Logo() {
-  return <Image src="/brand/aximest-lockup-white-480.webp" alt="Aximest" width={124} height={34} priority />;
+  return (
+    <>
+      <Image src="/brand/aximest-lockup-white-480.webp" alt="Aximest" width={124} height={34} priority className="on-dark" />
+      <Image src="/brand/aximest-lockup-black-480.webp" alt="Aximest" width={124} height={34} className="on-light" />
+    </>
+  );
 }
 
 export const Icon = ({ name, small }: { name: string; small?: boolean }) => (
@@ -147,14 +151,11 @@ export function Photo({
   );
 }
 
-/** Module card for the directory: monochrome icon, name, one line, tag + join link. Spotlight on hover. */
+/** Module card for the directory: monochrome icon, name, one line, join link. Spotlight on hover. */
 export function ModuleCard({ l, m, i = 0 }: { l: Locale; m: Module; i?: number }) {
   return (
     <Reveal as="li" i={i % 4} group={m.group} className="card spot flex flex-col gap-5 p-6 md:p-7">
-      <div className="flex items-start justify-between gap-3">
-        <Icon name={m.icon} />
-        {m.status === "early" && <EarlyTag l={l} />}
-      </div>
+      <Icon name={m.icon} />
       <div className="flex flex-1 flex-col">
         <h3 className="text-[19px] leading-snug font-medium">{m.name[l]}</h3>
         <p className="mt-2 text-[15.5px] leading-relaxed text-fg-2">{m.line[l]}</p>
@@ -177,7 +178,6 @@ export function IndustryCard({ l, x, sizes = "(min-width: 768px) 400px, 76vw", a
           className="graded absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
         />
         <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(5_6_10/0.1)_30%,rgb(5_6_10/0.92))]" aria-hidden="true" />
-        <span className="absolute top-4 left-4 [&_.tag]:bg-black/60 [&_.tag]:backdrop-blur">{x.status === "early" ? <EarlyTag l={l} /> : <ReadyTag l={l} />}</span>
         <span className="absolute inset-x-0 bottom-0 p-5 md:p-6">
           <span className="block text-[22px] leading-tight font-medium tracking-[-0.02em] text-[#f4f4f2]">{x.name[l]}</span>
           <span className="mt-1.5 block text-[15px] leading-snug text-[#c9cbd6]">{x.line[l]}</span>

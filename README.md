@@ -32,7 +32,7 @@ npm run typecheck
 
 ### Common edits
 
-- **A module or industry ships:** change its `status` from `"early"` to `"live"` in `site.config.ts`. The Early access tag and "Join early access" link disappear everywhere (grid, tabs, AI band, footer, pricing, FAQ). Never write "coming soon": "Early access" is the only wording. When an **industry** goes live, also add its `workflows` and `modules` under `industryPage` in both content files (its page needs them).
+- **A module or industry ships:** change its `status` from `"early"` to `"live"` in `site.config.ts`. Its "Join early access" link disappears everywhere. (The Ready / Early access tags were removed site-wide on Omer's request, 2026-12-17.) Never write "coming soon": "Early access" is the only wording. When an **industry** goes live, also add its `workflows` and `modules` under `industryPage` in both content files (its page needs them).
 - **New module:** add an entry to `modules` (pick a lucide icon and add its import to `components/icons.tsx`). The stats count updates by itself.
 - **Plan comparison:** list module ids in `plans[].modules`. Once any plan has modules, `/pricing` shows the comparison table instead of the module list.
 - **Self signup goes live:** set `signupLive: true`. Every CTA becomes "Start free trial", linking to `appUrl + "/signup"`, and "How you start" switches to the signup steps.
@@ -40,11 +40,13 @@ npm run typecheck
 - **Testimonials:** add entries to `testimonials.items` in both content files, with `permission: true`. Real quotes only.
 - **Terms and Privacy:** put their URLs in `legal`. The footer links appear only when they are set.
 
+### Light and dark mode
+
+Every colour token in `app/globals.css` is written once as `light-dark(light, dark)`. The visitor's device setting decides; the header switch pins a mode in `localStorage` (`data-theme` on `<html>`). `.paper` sections are always light and `.noir` sections (AI band, final CTA) always dark. The tokens are declared on `.paper` and `.noir` as well, because Chrome resolves `light-dark()` where a variable is declared.
+
 ### Placeholders to fill in `site.config.ts`
 
-- `whatsapp`: `8801XXXXXXXXX` (digits only, used for wa.me links)
-- `phone`: `+880 1XXX-XXXXXX`
-- `email`: confirm `hello@aximestone.com`
+- `demoUrl`: empty, so the "Start a demo" form (`/demo`) opens WhatsApp with the visitor's details filled in. Set it to the Aximest One app's endpoint and the form posts its fields there instead (`business`, `name`, `phone`, `type`, `outlets`, `email`, `lang`).
 - `address.en` / `address.bn`: empty, so the office block and map link are hidden
 - `facebook`: empty, so the Facebook links are hidden
 - `trialDays`: `null`, so the trial line is hidden

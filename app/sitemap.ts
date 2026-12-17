@@ -5,7 +5,7 @@ import { site } from "@/site.config";
 
 export const dynamic = "force-static";
 
-const pages: PageKey[] = ["home", "platform", "industries", "how", "security", "pricing", "contact"];
+const pages: PageKey[] = ["home", "platform", "industries", "how", "security", "pricing", "contact", "demo"];
 const paths = [
   ...pages.map((p) => path("en", p)),
   ...groups.map((g) => "/platform/" + g),

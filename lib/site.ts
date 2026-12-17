@@ -4,7 +4,7 @@ import bn from "@/content/bn";
 import { site } from "@/site.config";
 
 export type Locale = "en" | "bn";
-export type PageKey = "home" | "platform" | "industries" | "pricing" | "contact" | "clothing" | "how" | "security";
+export type PageKey = "home" | "platform" | "industries" | "pricing" | "contact" | "clothing" | "how" | "security" | "demo";
 
 export const content = (l: Locale): Content => (l === "bn" ? bn : en);
 
@@ -17,6 +17,7 @@ const slug: Record<PageKey, string> = {
   clothing: "/clothing",
   how: "/how-it-works",
   security: "/security",
+  demo: "/demo",
 };
 
 /** Path for a page in a locale: ("bn","pricing") → "/bn/pricing", ("en","home") → "/". */
@@ -44,7 +45,7 @@ export function primaryCta(l: Locale) {
   const c = content(l);
   return site.signupLive
     ? { label: c.cta.trial, href: site.appUrl + "/signup" }
-    : { label: c.cta.demo, href: waLink(site.whatsappMessage[l]) };
+    : { label: c.cta.demo, href: path(l, "demo") };
 }
 
 /** "Join early access" WhatsApp link, prefilled with the module's name. */

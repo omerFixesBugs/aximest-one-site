@@ -1,8 +1,8 @@
 import { Menu, Plus, X } from "lucide-react";
 import { content, fill, num, path, primaryCta, signInUrl, to, type Locale, type PageKey } from "@/lib/site";
 import { site, type Group } from "@/site.config";
-import { Mega } from "./scroll";
-import { Button, EarlyTag, Icon, Logo } from "./ui";
+import { Mega, ThemeToggle } from "./scroll";
+import { Button, Icon, Logo } from "./ui";
 
 export const groups: Group[] = ["sell", "stock", "money", "people", "grow", "ai"];
 export const deptHref = (l: Locale, g: Group) => to(l, "/platform/" + g);
@@ -45,16 +45,11 @@ export default function Header({ locale: l, page, here }: { locale: Locale; page
                     <ul className="mt-4 space-y-1">
                       {mods(g).map((m) => (
                         <li key={m.id}>
-                          <a href={deptHref(l, g)} className="-mx-2 flex gap-3 rounded-[10px] p-2 transition-colors hover:bg-white/[0.04]">
+                          <a href={deptHref(l, g)} className="-mx-2 flex gap-3 rounded-[10px] p-2 transition-colors hover:bg-[var(--hover-bg)]">
                             <Icon name={m.icon} small />
                             <span className="min-w-0">
                               <span className="block text-[14.5px] leading-snug font-medium">{m.name[l]}</span>
                               <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-fg-3">{m.line[l]}</span>
-                              {m.status === "early" && (
-                                <span className="mt-1.5 block">
-                                  <EarlyTag l={l} />
-                                </span>
-                              )}
                             </span>
                           </a>
                         </li>
@@ -85,6 +80,7 @@ export default function Header({ locale: l, page, here }: { locale: Locale; page
           ))}
         </nav>
 
+        <ThemeToggle label={c.a11y.theme} />
         <LangSwitch locale={l} page={page} here={here} />
         <a href={signInUrl} className="nav-link hidden lg:inline-flex">
           {c.nav.signIn}
@@ -118,7 +114,6 @@ export default function Header({ locale: l, page, here }: { locale: Locale; page
                         <a href={deptHref(l, g)} className="flex min-h-12 items-center gap-3 py-1.5">
                           <Icon name={m.icon} small />
                           <span className="text-[16px]">{m.name[l]}</span>
-                          {m.status === "early" && <EarlyTag l={l} />}
                         </a>
                       </li>
                     ))}
@@ -152,7 +147,7 @@ function LangSwitch({ locale, page, here }: { locale: Locale; page: PageKey; her
       lang={l}
       aria-current={l === locale ? "true" : undefined}
       className={`inline-flex h-8 min-w-10 items-center justify-center rounded-[8px] px-2.5 text-[13px] font-medium transition-colors ${
-        l === locale ? "bg-white/10 text-[var(--fg)]" : "text-fg-3 hover:text-[var(--fg)]"
+        l === locale ? "bg-[var(--line-2)] text-[var(--fg)]" : "text-fg-3 hover:text-[var(--fg)]"
       }`}
     >
       {label}

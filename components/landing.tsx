@@ -7,10 +7,9 @@ import { site, type Group } from "@/site.config";
 import { deptHref, groups } from "./Header";
 import { AiChat, SocialPost, StoreCard, Studio } from "./mockups";
 import { FilterChips, ScrollSection } from "./scroll";
-import { Button, EarlyJoin, EarlyTag, Icon, IndustryCard, LinkArrow, ModuleCard, Photo, Reveal, SectionHead, Shot, Words } from "./ui";
+import { Button, EarlyJoin, Icon, IndustryCard, LinkArrow, ModuleCard, Photo, Reveal, SectionHead, Shot, Words } from "./ui";
 
 const mod = (id: string) => site.modules.find((m) => m.id === id)!;
-const isEarly = (id?: string) => !!id && mod(id).status === "early";
 
 /* 1. Hero: the real Overview, tilted, straightening and growing as you scroll */
 export function Hero({ locale: l }: { locale: Locale }) {
@@ -123,15 +122,15 @@ export function DeptVisual({ g, l }: { g: Group; l: Locale }) {
     case "grow":
       return (
         <figure className="grid w-full max-w-[760px] items-start gap-4 sm:grid-cols-2">
-          <StoreCard m={m} l={l} />
-          <SocialPost m={m} l={l} />
+          <StoreCard m={m} />
+          <SocialPost m={m} />
           <figcaption className="sr-only">{c.a11y.mockupNote}</figcaption>
         </figure>
       );
     case "ai":
       return (
         <figure className="w-full max-w-[460px]">
-          <AiChat m={m} l={l} />
+          <AiChat m={m} />
           <figcaption className="sr-only">{c.a11y.mockupNote}</figcaption>
         </figure>
       );
@@ -143,11 +142,11 @@ export function DeptPoints({ g, l, className = "" }: { g: Group; l: Locale; clas
   const it = content(l).story.items[g];
   return (
     <ul className={`space-y-2.5 ${className}`}>
-      {it.points.map((p, i) => (
+      {it.points.map((p) => (
         <li key={p} className="flex gap-3">
           <span className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
           <span>
-            {p} {isEarly(it.pointModules?.[i]) && <EarlyTag l={l} />}
+            {p}
           </span>
         </li>
       ))}
@@ -301,12 +300,12 @@ export function Ai({ locale: l }: { locale: Locale }) {
   const c = content(l);
   const m = c.mock;
   const cards: { id: string; visual: ReactNode }[] = [
-    { id: "assistant", visual: <AiChat m={m} l={l} typing /> },
-    { id: "social", visual: <SocialPost m={m} l={l} /> },
-    { id: "studio", visual: <Studio m={m} l={l} /> },
+    { id: "assistant", visual: <AiChat m={m} typing /> },
+    { id: "social", visual: <SocialPost m={m} /> },
+    { id: "studio", visual: <Studio m={m} /> },
   ];
   return (
-    <section className="section relative overflow-hidden" aria-labelledby="ai-title">
+    <section className="noir section relative overflow-hidden" aria-labelledby="ai-title">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-[55%] left-1/2 aspect-[2/1] w-[min(140vw,1800px)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(91_92_246/0.38),rgb(91_92_246/0.1)_55%,transparent)]"
@@ -319,10 +318,7 @@ export function Ai({ locale: l }: { locale: Locale }) {
             return (
               <Reveal as="li" i={i} key={id} className="card spot flex flex-col gap-6 !bg-[rgb(11_12_18/0.8)] p-6 backdrop-blur md:p-7">
                 <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <Icon name={x.icon} />
-                    <EarlyTag l={l} />
-                  </div>
+                  <Icon name={x.icon} />
                   <h3 className="h-card mt-5">{x.name[l]}</h3>
                   <p className="mt-2 text-[15.5px] text-fg-2">{x.line[l]}</p>
                 </div>

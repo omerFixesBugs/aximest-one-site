@@ -44,7 +44,7 @@ export default function RootShell({ locale, fonts, children }: { locale: "en" | 
     <html lang={locale} className={fonts} suppressHydrationWarning>
       <body>
         {/* Runs before content paints, so reveal-hidden state never flashes. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.dataset.theme=t}catch(e){}" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
         <Enhance />

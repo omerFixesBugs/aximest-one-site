@@ -1,5 +1,8 @@
 import {
   ArrowRight,
+  BadgeCheck,
+  Crown,
+  Globe,
   BadgePercent,
   Barcode,
   CheckCircle2,
@@ -28,10 +31,12 @@ import {
 import { content, fill, industryLink, meta, num, path, type Locale } from "@/lib/site";
 import { site, type Group } from "@/site.config";
 import { FinalCta } from "./closing";
+import { DemoForm } from "./DemoForm";
 import { deptHref } from "./Header";
 import { AiChat, SocialPost, StoreCard, Studio } from "./mockups";
-import { Frame, PageHero } from "./pages";
-import { Button, EarlyJoin, EarlyTag, Icon, IndustryCard, LinkArrow, ModuleCard, Photo, ReadyTag, Reveal, Shot } from "./ui";
+import { Frame, HeroPanel, PageHero } from "./pages";
+import { ModuleIcon } from "./icons";
+import { Button, EarlyJoin, Icon, IndustryCard, LinkArrow, ModuleCard, Photo, Reveal, Shot } from "./ui";
 import shots from "@/lib/shots.json";
 
 type ShotName = keyof typeof shots;
@@ -102,10 +107,10 @@ function Mock({ k, l }: { k: NonNullable<Visual["mock"]>; l: Locale }) {
   const c = content(l);
   const m = c.mock;
   const el = {
-    store: <StoreCard m={m} l={l} />,
-    social: <SocialPost m={m} l={l} />,
-    chat: <AiChat m={m} l={l} />,
-    studio: <Studio m={m} l={l} />,
+    store: <StoreCard m={m} />,
+    social: <SocialPost m={m} />,
+    chat: <AiChat m={m} />,
+    studio: <Studio m={m} />,
   }[k];
   return (
     <figure className="w-full max-w-[440px]">
@@ -155,14 +160,23 @@ export function DepartmentPage({ locale: l, g }: { locale: Locale; g: Group }) {
 
   return (
     <Frame locale={l} page="platform" here={"/platform/" + g}>
-      <PageHero l={l} eyebrow={`${name} · ${fill(d.modules, { n: num(l, mods.length) })}`} title={c.story.items[g].title} sub={c.groups[g].line}>
-        {/* Grow and AI show their mockups once, in the detail rows below. */}
-        {hero && (
-          <div className="rise mt-16 flex justify-center md:mt-20">
-            <Shot name={hero} alt={`${name}: ${c.story.items[g].title}`} priority dots className="w-full" />
-          </div>
-        )}
-      </PageHero>
+      <PageHero
+        l={l}
+        eyebrow={`${name} · ${fill(d.modules, { n: num(l, mods.length) })}`}
+        title={c.story.items[g].title}
+        sub={c.groups[g].line}
+        aside={
+          hero ? (
+            <Shot name={hero} alt={`${name}: ${c.story.items[g].title}`} priority dots className="hero-bleed" />
+          ) : (
+            // Grow and AI: their mockups are in the detail rows; the hero lists the modules.
+            <HeroPanel
+              title={fill(d.modulesTitle, { name })}
+              rows={mods.map((m) => ({ icon: <ModuleIcon name={m.icon} size={16} />, text: m.name[l], sub: m.line[l] }))}
+            />
+          )
+        }
+      />
 
       <section className="wrap section !pt-8" aria-labelledby="solves-title">
         <div className="grid gap-8 border-t border-[var(--line)] pt-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
@@ -259,11 +273,6 @@ function Feature({ l, b, className = "" }: { l: Locale; b: { title: string; text
   return (
     <div className={className}>
       <h3 className="h-card">{b.title}</h3>
-      {m?.status === "early" && (
-        <div className="mt-3">
-          <EarlyTag l={l} />
-        </div>
-      )}
       <p className="mt-3 text-fg-2">{b.text}</p>
       {m && <EarlyJoin l={l} m={m} className="mt-4 text-[15px]" />}
     </div>
@@ -274,37 +283,32 @@ function Feature({ l, b, className = "" }: { l: Locale; b: { title: string; text
 export function IndustriesPage({ locale: l }: { locale: Locale }) {
   const c = content(l);
   const p = c.industriesPage;
-  const live = site.industries.filter((x) => x.status === "live");
-  const early = site.industries.filter((x) => x.status === "early");
   return (
     <Frame locale={l} page="industries">
-      <PageHero l={l} eyebrow={p.eyebrow} title={p.titleA + p.titleGrad + p.titleB} sub={p.sub} />
-      {[
-        {
-          id: "ready",
-          label: <ReadyTag l={l} />,
-          list: live,
-          cols: "lg:grid-cols-4",
-        },
-        {
-          id: "early",
-          label: <EarlyTag l={l} />,
-          list: early,
-          cols: "lg:grid-cols-3",
-          aspect: "aspect-[3/4] sm:aspect-[4/3]",
-        },
-      ].map((s) => (
-        <section key={s.id} className="wrap pb-[clamp(64px,8vw,120px)]" aria-label={s.id === "ready" ? c.tag.ready : c.tag.early}>
-          <div className="mb-6 border-t border-[var(--line)] pt-6">{s.label}</div>
-          <ul className={`grid gap-4 sm:grid-cols-2 ${s.cols}`}>
-            {s.list.map((x, i) => (
-              <Reveal as="li" i={i % 4} key={x.id}>
-                <IndustryCard l={l} x={x} aspect={s.aspect} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 92vw" />
-              </Reveal>
+      <PageHero
+        l={l}
+        eyebrow={p.eyebrow}
+        title={p.titleA + p.titleGrad + p.titleB}
+        sub={p.sub}
+        aside={
+          <div className="photo-stack relative mx-auto aspect-[5/4] w-full max-w-[620px]" aria-hidden="true">
+            {site.industries.slice(0, 3).map((x, i) => (
+              <div key={x.id} className="photo-stack-item absolute overflow-hidden rounded-[20px] border border-[var(--line)]" data-i={i}>
+                <Photo name={x.photo} alt="" priority={i === 0} sizes="(min-width: 1024px) 30vw, 60vw" className="graded h-full w-full object-cover" />
+              </div>
             ))}
-          </ul>
-        </section>
-      ))}
+          </div>
+        }
+      />
+      <section className="wrap pb-[clamp(64px,8vw,120px)]" aria-label={p.eyebrow}>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {site.industries.map((x, i) => (
+            <Reveal as="li" i={i % 5} key={x.id}>
+              <IndustryCard l={l} x={x} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 92vw" />
+            </Reveal>
+          ))}
+        </ul>
+      </section>
       <FinalCta locale={l} />
     </Frame>
   );
@@ -327,23 +331,21 @@ export function IndustryPage({ locale: l, id }: { locale: Locale; id: string }) 
     <Frame locale={l} page="industries" here={"/industries/" + id}>
       <PageHero
         l={l}
-        eyebrow={
-          <span className="flex flex-wrap items-center gap-3">
-            {c.industriesPage.eyebrow} {isEarly ? <EarlyTag l={l} /> : <ReadyTag l={l} />}
-          </span>
-        }
+        eyebrow={c.industriesPage.eyebrow}
         title={name}
         sub={isEarly ? fill(p.earlyText, { name }) : x.line[l]}
         cta={!isEarly}
+        aside={
+          <div className="zoom relative aspect-[4/3] overflow-hidden rounded-[24px] border border-[var(--line)] lg:aspect-[4/4.2]">
+            <Photo name={x.photo} alt="" priority sizes="(min-width: 1024px) 50vw, 92vw" className="graded absolute inset-0 h-full w-full object-cover" />
+          </div>
+        }
       >
         {isEarly && (
           <div className="rise mt-10">
             <Button href={industryLink(l, name)}>{c.cta.joinEarly}</Button>
           </div>
         )}
-        <div className="rise relative mt-16 aspect-[4/3] overflow-hidden rounded-[20px] md:aspect-[21/9]">
-          <Photo name={x.photo} alt="" priority sizes="(min-width: 1440px) 1360px, 94vw" className="graded absolute inset-0 h-full w-full object-cover" />
-        </div>
       </PageHero>
 
       {isEarly ? (
@@ -429,7 +431,23 @@ export function HowItWorksPage({ locale: l }: { locale: Locale }) {
   const p = c.howPage;
   return (
     <Frame locale={l} page="how">
-      <PageHero l={l} eyebrow={p.eyebrow} title={p.title} sub={p.sub} />
+      <PageHero
+        l={l}
+        eyebrow={p.eyebrow}
+        title={p.title}
+        sub={p.sub}
+        aside={
+          <div className="zoom relative aspect-[4/3] overflow-hidden rounded-[24px] border border-[var(--line)] lg:aspect-[4/4.2]">
+            <Photo
+              name="setup"
+              alt={c.start.photoAlt}
+              priority
+              sizes="(min-width: 1024px) 50vw, 92vw"
+              className="graded absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+        }
+      />
       <section className="wrap section !pt-0" aria-label={p.eyebrow}>
         <ol className="border-t border-[var(--line)]">
           {p.stages.map((s, i) => (
@@ -481,25 +499,33 @@ export function HowItWorksPage({ locale: l }: { locale: Locale }) {
 
 /* /security */
 const secIcons: LucideIcon[] = [UserCog, KeyRound, Lock, Database, CloudUpload, ShieldCheck];
+const roleIcons = [Crown, BadgeCheck, ScanBarcode, Globe].map((I, i) => <I key={i} size={16} strokeWidth={1.6} aria-hidden="true" />);
 
 export function SecurityPage({ locale: l }: { locale: Locale }) {
   const c = content(l);
   const p = c.securityPage;
   return (
     <Frame locale={l} page="security">
-      <PageHero l={l} eyebrow={p.eyebrow} title={p.title} sub={p.sub} />
+      <PageHero
+        l={l}
+        eyebrow={p.eyebrow}
+        title={p.title}
+        sub={p.sub}
+        aside={<HeroPanel title={p.rolesTitle} rows={p.roles.map((r, i) => ({ icon: roleIcons[i], text: r.name, sub: r.text }))} />}
+      />
       <section className="wrap section !pt-0" aria-label={p.eyebrow}>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* An editorial list, not a wall of cards: icon, title and text on one ruled line each */}
+        <ul className="grid border-t border-[var(--line)] md:grid-cols-2 md:gap-x-16">
           {p.items.map((it, i) => {
             const Ic = secIcons[i] ?? ShieldCheck;
             return (
-              <Reveal as="li" i={i % 3} key={it.title} className="card spot flex flex-col gap-6 p-6 md:p-7">
+              <Reveal as="li" i={i % 2} key={it.title} className="flex gap-5 border-b border-[var(--line)] py-8">
                 <span className="tile">
                   <Ic size={20} strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block text-[20px] leading-snug font-medium tracking-[-0.02em]">{it.title}</span>
-                  <span className="mt-2 block text-fg-2">{it.text}</span>
+                  <span className="block text-[21px] leading-snug font-medium tracking-[-0.02em]">{it.title}</span>
+                  <span className="mt-1.5 block max-w-[46ch] text-fg-2">{it.text}</span>
                 </span>
               </Reveal>
             );
@@ -520,7 +546,7 @@ export function SecurityPage({ locale: l }: { locale: Locale }) {
           <ul className="grid gap-px self-start overflow-hidden rounded-[20px] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2">
             {p.audit.map((a, i) => (
               <Reveal as="li" i={i % 2} key={a} className="flex items-center gap-4 bg-[var(--card)] p-6 text-[18px]">
-                <span className="mono">{two(l, i + 1)}</span>
+                <History size={17} strokeWidth={1.5} className="shrink-0 text-accent-text" aria-hidden="true" />
                 {a}
               </Reveal>
             ))}
@@ -545,3 +571,30 @@ export const industryMeta = (l: Locale, id: string) => {
   const d = x.status === "early" ? fill(c.industryPage.earlyText, { name: x.name[l] }) : x.line[l];
   return meta(l, "/industries/" + id, `${x.name[l]} | Aximest One`, short(d));
 };
+
+/* /demo: the "Start a demo" form */
+export function DemoPage({ locale: l }: { locale: Locale }) {
+  const c = content(l);
+  const p = c.demoPage;
+  return (
+    <Frame locale={l} page="demo">
+      <PageHero
+        l={l}
+        eyebrow={p.eyebrow}
+        title={p.title}
+        sub={p.sub}
+        cta={false}
+        aside={<DemoForm t={p} types={site.industries.map((x) => x.name[l])} action={site.demoUrl} whatsapp={site.whatsapp} lang={l} />}
+      >
+        <ul className="rise mt-10 space-y-3">
+          {p.points.map((t) => (
+            <li key={t} className="flex gap-3 text-[17px]">
+              <CheckCircle2 size={22} strokeWidth={1.5} className="mt-0.5 shrink-0 text-accent-text" aria-hidden="true" />
+              {t}
+            </li>
+          ))}
+        </ul>
+      </PageHero>
+    </Frame>
+  );
+}

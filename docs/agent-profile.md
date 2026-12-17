@@ -12,7 +12,7 @@
 - Preview: `npx serve out` (compressed, like the real host; use it for Lighthouse)
 
 ## Rules that never bend
-- An `early` module always shows the EARLY ACCESS tag; never "coming soon", "not yet" or dates.
+- No Ready / Early access tags (removed on Omer's request 2026-12-17); `early` items keep a "Join early access" link. Never "coming soon" or dates.
 - No invented numbers, testimonials, logos or ratings. Counts come from `site.config.ts`.
 - Every copy change goes in both `content/en.ts` and `content/bn.ts` (same shape, `tsc` enforces it).
 - Accent is light only (glows, focus, active line); no gradient fills, gradient text or coloured icon tiles.
@@ -20,5 +20,5 @@
 - Gates: Lighthouse mobile Performance 85+, Accessibility and SEO 100; check 375/768/1366/1920/2560 and reduced motion.
 
 ## Decisions
-- 2026-12-17: v3 session 1 (design system, header/mega-menu, footer, landing, /platform). Session 2: /platform/[dept], /industries/[id] (early industries: honest vision + generic live capabilities only), how-it-works, security; pricing compare on paper.
+- 2026-12-17: v3 session 1 (design system, header/mega-menu, footer, landing, /platform). Session 2: /platform/[dept], /industries/[id] (early industries: honest vision + generic live capabilities only), how-it-works, security; pricing compare on paper. Then: tags removed, "Start a demo" → /demo form, two-column heroes, light mode, contact 01716222093 / aximestone@gmail.com.
 - `--fg-3` is #7C8093 (brief's #6B6F80 fails AA); accent text on dark is #9A9BFB.

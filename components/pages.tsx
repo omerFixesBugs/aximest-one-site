@@ -1,12 +1,12 @@
-import { CheckCircle2, Mail, MapPin, MessageCircle, Phone as PhoneIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { CheckCircle2, Mail, MapPin, MessageCircle, Phone as PhoneIcon, ArrowRight, FileSpreadsheet, Monitor, Store, Users } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
 import { content, fill, num, primaryCta, to, waLink, type Locale, type PageKey } from "@/lib/site";
 import { site } from "@/site.config";
 import { FaqList, FinalCta, Faq, PlanCards, PricingPreview, Testimonials } from "./closing";
 import Footer, { telHref, waDisplay } from "./Footer";
 import Header, { deptHref, groups } from "./Header";
 import { Ai, Bento, Chaos, Cred, DeptPoints, DeptVisual, Hero, HowToStart, Industries, ModuleDirectory, Security, Story } from "./landing";
-import { Button, EarlyJoin, EarlyTag, Icon, LinkArrow, ModuleCard, Reveal, Words } from "./ui";
+import { Button, EarlyJoin, Icon, LinkArrow, ModuleCard, Shot, Words } from "./ui";
 
 export function Frame({ locale, page, here, children }: { locale: Locale; page: PageKey; here?: string; children: ReactNode }) {
   return (
@@ -18,26 +18,51 @@ export function Frame({ locale, page, here, children }: { locale: Locale; page: 
   );
 }
 
-/** Inner-page hero: mono eyebrow, big title revealed by word, lead, CTA. */
-export function PageHero({ l, eyebrow, title, sub, cta = true, children }: { l: Locale; eyebrow?: ReactNode; title: string; sub: string; cta?: boolean; children?: ReactNode }) {
+/** Inner-page hero: text on the left, `aside` (a shot, photo, panel or form) on the right; stacked on phones. */
+export function PageHero({
+  l, eyebrow, title, sub, cta = true, children, aside,
+}: { l: Locale; eyebrow?: ReactNode; title: string; sub: string; cta?: boolean; children?: ReactNode; aside?: ReactNode }) {
   const p = primaryCta(l);
   return (
-    <section className="relative overflow-hidden pt-[clamp(72px,10vw,160px)] pb-[clamp(64px,8vw,128px)]">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-[30%] left-1/2 aspect-[2/1] w-[min(140vw,1600px)] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(91_92_246/0.16),transparent)]" />
-      <div className="wrap relative">
-        {eyebrow && <div className="mono rise mb-7">{eyebrow}</div>}
-        <h1 className="h-page max-w-[18ch]">
-          <Words text={title} load />
-        </h1>
-        <p className="lead mt-8 max-w-2xl">{sub}</p>
-        {cta && (
-          <div className="rise mt-10 flex flex-wrap gap-3">
-            <Button href={p.href}>{p.label}</Button>
-          </div>
-        )}
-        {children}
+    <section className="page-hero relative overflow-hidden pt-[clamp(56px,8vw,128px)] pb-[clamp(64px,8vw,128px)]">
+      <div aria-hidden="true" className="hero-glow pointer-events-none absolute -top-[30%] left-1/2 aspect-[2/1] w-[min(140vw,1600px)] -translate-x-1/2" />
+      <div className={`wrap relative ${aside ? "grid items-center gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-16 xl:gap-24" : ""}`}>
+        <div className="min-w-0">
+          {eyebrow && <div className="mono rise mb-7">{eyebrow}</div>}
+          <h1 className={`h-page ${aside ? "h-page-split" : "max-w-[18ch]"}`}>
+            <Words text={title} load />
+          </h1>
+          <p className="lead mt-8 max-w-2xl">{sub}</p>
+          {cta && (
+            <div className="rise mt-10 flex flex-wrap gap-3">
+              <Button href={p.href}>{p.label}</Button>
+            </div>
+          )}
+          {children}
+        </div>
+        {aside && <div className="rise hero-aside relative min-w-0">{aside}</div>}
       </div>
     </section>
+  );
+}
+
+/** A plain panel for heroes without a screen to show: a title and rows with icons. */
+export function HeroPanel({ title, rows }: { title: string; rows: { icon: ReactNode; text: string; sub?: string }[] }) {
+  return (
+    <div className="card hero-panel overflow-hidden p-2">
+      <p className="mono px-5 pt-4 pb-3">{title}</p>
+      <ul className="grid gap-1.5">
+        {rows.map((r, i) => (
+          <li key={r.text} className="hero-panel-row flex items-center gap-4 rounded-[14px] bg-[var(--ink-0)] p-4" style={{ "--i": i } as CSSProperties}>
+            <span className="tile tile-sm shrink-0">{r.icon}</span>
+            <span className="min-w-0">
+              <span className="block text-[16.5px] leading-snug font-medium">{r.text}</span>
+              {r.sub && <span className="mt-0.5 block text-[14.5px] text-fg-2">{r.sub}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -71,7 +96,7 @@ export function PlatformPage({ locale: l }: { locale: Locale }) {
   const p = c.platformPage;
   return (
     <Frame locale={l} page="platform">
-      <PageHero l={l} eyebrow={p.eyebrow} title={p.title} sub={p.sub} />
+      <PageHero l={l} eyebrow={p.eyebrow} title={p.title} sub={p.sub} aside={<Shot name="overview-dark" alt={c.hero.shotAlt} priority dots className="hero-bleed" />} />
       <nav aria-label={p.eyebrow} className="wrap border-y border-[var(--line)]">
         <ul className="flex gap-1 overflow-x-auto py-3 [scrollbar-width:none]">
           {groups.map((g) => (
@@ -108,7 +133,6 @@ export function PlatformPage({ locale: l }: { locale: Locale }) {
                       <div>
                         <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[18px] font-medium">
                           {m.name[l]}
-                          {m.status === "early" && <EarlyTag l={l} />}
                         </h3>
                         <p className="mt-1 text-[16px] text-fg-2">{m.line[l]}</p>
                         <EarlyJoin l={l} m={m} className="text-[15px]" />
@@ -146,7 +170,18 @@ export function PricingPage({ locale: l }: { locale: Locale }) {
   const hasTable = site.plans.some((p) => p.modules.length > 0);
   return (
     <Frame locale={l} page="pricing">
-      <PageHero l={l} title={pp.titleA + pp.titleGrad + pp.titleB} sub={pp.sub} cta={false} />
+      <PageHero
+        l={l}
+        title={pp.titleA + pp.titleGrad + pp.titleB}
+        sub={pp.sub}
+        cta={false}
+        aside={
+          <HeroPanel
+            title={c.howPage.stages[1].title}
+            rows={c.howPage.stages[1].points.map((t, i) => ({ icon: setupIcons[i], text: t }))}
+          />
+        }
+      />
       <section className="wrap pb-16" aria-label={c.pricing.title}>
         <PlanCards locale={l} />
       </section>
@@ -174,7 +209,6 @@ export function PricingPage({ locale: l }: { locale: Locale }) {
                     <th scope="row" className="p-5 font-normal">
                       <span className="flex flex-wrap items-center gap-2">
                         {m.name[l]}
-                        {m.status === "early" && <EarlyTag l={l} />}
                       </span>
                     </th>
                     {site.plans.map((p) => (
@@ -216,6 +250,9 @@ export function PricingPage({ locale: l }: { locale: Locale }) {
   );
 }
 
+const ic = (I: typeof Store) => <I size={16} strokeWidth={1.6} aria-hidden="true" />;
+const setupIcons = [ic(FileSpreadsheet), ic(Store), ic(Users), ic(Monitor)];
+
 /* /contact */
 export function ContactPage({ locale: l }: { locale: Locale }) {
   const c = content(l);
@@ -228,29 +265,37 @@ export function ContactPage({ locale: l }: { locale: Locale }) {
   ];
   return (
     <Frame locale={l} page="contact">
-      <PageHero l={l} title={p.title} sub={p.sub} cta={false} />
-      <section className="wrap pb-24" aria-label={p.title}>
-        <div className="grid gap-4 md:grid-cols-3">
-          {rows.map(({ icon: Icon, ...r }, i) => (
-            <Reveal i={i} key={r.label}>
-              <a
-                href={r.href}
-                {...(r.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="card spot flex h-full flex-col gap-6 p-7"
-              >
-                <span className="tile">
-                  <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="mono block">{r.label}</span>
-                  <span className="tnum text-[20px] break-all">{r.value}</span>
-                </span>
-              </a>
-            </Reveal>
-          ))}
-        </div>
+      <PageHero
+        l={l}
+        title={p.title}
+        sub={p.sub}
+        cta={false}
+        aside={
+          <ul className="grid gap-3">
+            {rows.map(({ icon: Ic, ...r }) => (
+              <li key={r.label}>
+                <a
+                  href={r.href}
+                  {...(r.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="card spot lift flex items-center gap-5 p-5 md:p-6"
+                >
+                  <span className="tile shrink-0">
+                    <Ic size={20} strokeWidth={1.5} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="mono block">{r.label}</span>
+                    <span className="tnum block text-[20px] break-all">{r.value}</span>
+                  </span>
+                  <ArrowRight size={18} strokeWidth={1.5} className="arr ml-auto shrink-0 text-fg-3" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        }
+      />
+      <section className="wrap pb-24 empty:hidden">
         {(address || site.facebook) && (
-          <div className="card mt-4 flex flex-col gap-4 p-7 md:flex-row md:items-center md:justify-between">
+          <div className="card flex flex-col gap-4 p-7 md:flex-row md:items-center md:justify-between">
             {address && (
               <p className="flex gap-3">
                 <MapPin size={22} strokeWidth={1.75} className="mt-1 shrink-0 text-fg-2" aria-hidden="true" />

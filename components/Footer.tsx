@@ -1,10 +1,13 @@
 import { content, path, primaryCta, to, waLink, type Locale } from "@/lib/site";
 import { site } from "@/site.config";
 import { deptHref, groups } from "./Header";
-import { Button, EarlyTag, Logo } from "./ui";
+import { Button, Logo } from "./ui";
 
 export const telHref = (phone: string) => "tel:" + phone.replace(/[^+\d]/g, "");
-export const waDisplay = "+" + site.whatsapp;
+// WhatsApp and phone are the same number.
+export const waDisplay = site.phone;
+// Phone numbers never break across lines (non-breaking space and hyphen).
+const keep = (s: string) => s.replace(/ /g, "\u00a0").replace(/-/g, "\u2011");
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const linkCls = "inline-flex min-h-9 flex-wrap items-center gap-x-2 gap-y-1 py-0.5 text-[15px] text-fg-2 transition-colors hover:text-[var(--fg)]";
@@ -20,7 +23,6 @@ export default function Footer({ locale: l }: { locale: Locale }) {
           <li key={x.label}>
             <a href={x.href} className={linkCls} {...(x.ext ? ext : {})}>
               {x.label}
-              {x.early && <EarlyTag l={l} />}
             </a>
           </li>
         ))}
@@ -59,8 +61,8 @@ export default function Footer({ locale: l }: { locale: Locale }) {
             { label: c.nav.pricing, href: path(l, "pricing") },
           ])}
           {col(c.footer.contact, [
-            { label: `WhatsApp ${waDisplay}`, href: waLink(site.whatsappMessage[l]), ext: true },
-            { label: site.phone, href: telHref(site.phone) },
+            { label: `WhatsApp\u00a0${keep(waDisplay)}`, href: waLink(site.whatsappMessage[l]), ext: true },
+            { label: keep(site.phone), href: telHref(site.phone) },
             { label: site.email, href: `mailto:${site.email}` },
             ...(site.facebook ? [{ label: "Facebook", href: site.facebook, ext: true }] : []),
           ])}

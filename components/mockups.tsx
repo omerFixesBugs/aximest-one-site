@@ -1,8 +1,8 @@
 import { Heart, MessageCircle, Search, Send, Share2, ShoppingCart, Sparkles } from "lucide-react";
 import type { Content } from "@/content/en";
-import { taka, type Locale } from "@/lib/site";
+import { taka } from "@/lib/site";
 import { TypeOnView } from "./scroll";
-import { EarlyTag, Photo } from "./ui";
+import { Photo } from "./ui";
 
 // Coded visuals, only for the early-access modules (BRIEF-v3 §2); real screenshots everywhere else.
 // Each carries the Early access tag. Sample data, generic names; aria-hidden (the figure describes it).
@@ -10,7 +10,7 @@ type M = Content["mock"];
 const panel = "rounded-[18px] border border-white/10 bg-ink-2 p-4 text-[14px] text-[#f4f4f2] shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)]";
 
 /** AI Business Assistant: the answer types itself in when it scrolls into view (`typing`). */
-export function AiChat({ m, l, typing }: { m: M; l: Locale; typing?: boolean }) {
+export function AiChat({ m, typing }: { m: M; typing?: boolean }) {
   return (
     <div aria-hidden="true" className={panel}>
       <div className="mb-4 flex items-center justify-between gap-2">
@@ -18,7 +18,6 @@ export function AiChat({ m, l, typing }: { m: M; l: Locale; typing?: boolean }) 
           <Sparkles size={15} strokeWidth={1.5} className="text-accent-text" />
           {m.chat.title}
         </span>
-        <EarlyTag l={l} />
       </div>
       <p className="ml-auto w-fit max-w-[85%] rounded-[14px] rounded-br-[4px] bg-white/[0.08] px-3.5 py-2">{m.chat.q}</p>
       <div className="mt-2 max-w-[92%] rounded-[14px] rounded-bl-[4px] border border-[rgb(91_92_246/0.35)] bg-[rgb(91_92_246/0.1)] px-3.5 py-3">
@@ -38,7 +37,7 @@ export function AiChat({ m, l, typing }: { m: M; l: Locale; typing?: boolean }) 
 }
 
 /** Social Autopilot post. */
-export function SocialPost({ m, l }: { m: M; l: Locale }) {
+export function SocialPost({ m }: { m: M }) {
   return (
     <div aria-hidden="true" className={panel}>
       <div className="flex items-center gap-3">
@@ -47,7 +46,6 @@ export function SocialPost({ m, l }: { m: M; l: Locale }) {
           <span className="block font-medium">{m.social.page}</span>
           <span className="text-[12px] text-[#a1a4b3]">{m.social.time}</span>
         </span>
-        <EarlyTag l={l} />
       </div>
       <p className="mt-3">{m.social.caption}</p>
       <div className="relative mt-3 aspect-[16/9] overflow-hidden rounded-[12px] border border-white/10 bg-[#0e0f16]">
@@ -70,12 +68,11 @@ export function SocialPost({ m, l }: { m: M; l: Locale }) {
 }
 
 /** AI Content Studio. */
-export function Studio({ m, l }: { m: M; l: Locale }) {
+export function Studio({ m }: { m: M }) {
   return (
     <div aria-hidden="true" className={panel}>
       <div className="mb-4 flex items-center justify-between gap-2">
         <span className="font-medium">{m.studio.title}</span>
-        <EarlyTag l={l} />
       </div>
       <div className="flex flex-wrap gap-1.5">
         {m.studio.trends.map((t, i) => (
@@ -94,13 +91,12 @@ export function Studio({ m, l }: { m: M; l: Locale }) {
 }
 
 /** Online Store product card. */
-export function StoreCard({ m, l }: { m: M; l: Locale }) {
+export function StoreCard({ m }: { m: M }) {
   return (
     <div aria-hidden="true" className={`${panel} !p-0 overflow-hidden`}>
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5 text-[#a1a4b3]">
         <Search size={14} strokeWidth={1.5} />
         <span className="flex-1">{m.shop}</span>
-        <EarlyTag l={l} />
       </div>
       <div className="grid grid-cols-[110px_1fr] gap-4 p-4">
         <div className="relative aspect-[3/4] overflow-hidden rounded-[12px]">

@@ -1,5 +1,5 @@
 "use client";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Moon, Sun } from "lucide-react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
@@ -142,5 +142,24 @@ export function Mega({ label, menuLabel, current, children }: { label: string; m
         {children}
       </div>
     </div>
+  );
+}
+
+/** Light/dark switch. With no saved choice the device decides; a click pins the other mode (saved). */
+export function ThemeToggle({ label }: { label: string }) {
+  function toggle() {
+    const r = document.documentElement;
+    const now = r.dataset.theme ?? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    const next = now === "light" ? "dark" : "light";
+    r.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+  }
+  return (
+    <button type="button" onClick={toggle} aria-label={label} title={label} className="nav-link theme-toggle !w-10 !justify-center !px-0">
+      <Sun size={17} strokeWidth={1.6} className="on-dark" aria-hidden="true" />
+      <Moon size={17} strokeWidth={1.6} className="on-light" aria-hidden="true" />
+    </button>
   );
 }
