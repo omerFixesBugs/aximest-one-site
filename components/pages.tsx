@@ -179,7 +179,7 @@ export function PricingPage({ locale: l }: { locale: Locale }) {
         }
       />
       <section className="wrap pb-16" aria-label={c.pricing.title}>
-        <PlanCards locale={l} pid="pricing" />
+        <PlanCards locale={l} pid="pricing" h="h2" />
       </section>
       <section className="paper section" aria-labelledby="compare-title">
         <div className="wrap">

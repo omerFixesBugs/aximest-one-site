@@ -26,7 +26,8 @@ export function Testimonials({ locale: l }: { locale: Locale }) {
 }
 
 /* 12. Pricing: plan cards from config; null price → "Ask us". The second plan is the dark one. */
-export function PlanCards({ locale: l, pid }: { locale: Locale; pid: string }) {
+/** h: plan-name heading level; "h2" where no section heading sits above the cards (the pricing page). */
+export function PlanCards({ locale: l, pid, h: H = "h3" }: { locale: Locale; pid: string; h?: "h2" | "h3" }) {
   const c = content(l);
   return (
     <>
@@ -36,7 +37,7 @@ export function PlanCards({ locale: l, pid }: { locale: Locale; pid: string }) {
           return (
             <Reveal i={i} key={p.id} className={hi ? "noir rounded-[20px]" : "card"}>
               <div className={`flex h-full flex-col p-8 md:p-10 ${hi ? "glow" : ""}`}>
-                <h3 className="mono">{p.name}</h3>
+                <H className="mono">{p.name}</H>
                 {p.priceBDT === null ? (
                   <>
                     <p className="mt-6 text-[clamp(36px,3.4vw,52px)] leading-none font-medium tracking-[-0.03em]">{c.pricing.ask}</p>
