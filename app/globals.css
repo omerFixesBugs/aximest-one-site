@@ -42,7 +42,9 @@
 
 /* Always-light and always-dark sections */
 .paper { color-scheme: light; background: var(--paper); color: var(--fg); }
-.noir { color-scheme: dark; background: var(--ink-0); color: var(--fg); }
+.noir { color-scheme: dark; }
+/* Layered, so a utility like bg-ink-2 on a .noir element (mockup panels) still wins */
+@layer components { .noir { background-color: var(--ink-0); color: var(--fg); } }
 
 /* Show the element meant for the current mode (logo, theme switch icons) */
 .on-light { display: none; }
@@ -354,16 +356,33 @@
     .story-body > div { overflow: hidden; }
   }
 
-  /* ---------- Replace the chaos: tools fly into one card (stage uses container units) ---------- */
-  .chaos-stage { position: relative; container-type: size; height: 640px; }
+  /* ---------- Replace the chaos: six tools merge into one card ----------
+     Static by default (phones, reduced motion): tools, an arrow, the finished card.
+     ≥768px with motion: pinned; --p (0→1 over the pin) drives it, and the end state holds for the last third. */
+  .chaos-stage { position: relative; container-type: size; height: 700px; }
   @media (min-width: 768px) { .chaos-stage { height: clamp(460px, 42vw, 680px); } }
   .chaos-tool, .chaos-one { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); translate: -50% -50%; }
-  .chaos-tool { --k: var(--p, 0); opacity: calc(1 - clamp(0, var(--k) * 4 - 3, 1)); transform: translate(calc((var(--tx) - var(--x)) * var(--k) * 1cqw), calc((var(--ty) - var(--y)) * var(--k) * 1cqh)) rotate(calc(var(--r) * (1 - var(--k)))) scale(calc(1 - 0.35 * var(--k))); }
+  .chaos-tool { transform: rotate(var(--r)); }
   .chaos-tool > span { display: block; animation: drift 7s ease-in-out infinite alternate; animation-delay: var(--d); }
   @keyframes drift { to { transform: translate(6px, -10px); } }
-  .chaos-one { --x: var(--tx); --y: var(--ty); }
-  .js .chaos-one { opacity: clamp(0.15, calc(var(--p, 0) * 4 - 2.6), 1); scale: calc(0.94 + 0.06 * clamp(0, var(--p, 0) * 4 - 2.6, 1)); }
-  .chaos-arrow { display: none; }
+  .chaos-one { --x: var(--tx); --y: var(--ty); z-index: 1; }
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .chaos { height: 260vh; padding-block: 0; }
+    .chaos-pin { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); display: flex; align-items: center; }
+    /* k: travel 0.10→0.55, eased (smoothstep); tools blur and fade 0.45→0.6 */
+    .chaos-tool {
+      --k: clamp(0, (var(--p, 0) - 0.1) / 0.45, 1);
+      --e: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
+      --f: clamp(0, (var(--p, 0) - 0.45) / 0.15, 1);
+      opacity: calc(1 - var(--f)); filter: blur(calc(var(--f) * 6px));
+      transform: translate(calc((var(--tx) - var(--x)) * var(--e) * 1cqw), calc((var(--ty) - var(--y)) * var(--e) * 1cqh)) rotate(calc(var(--r) * (1 - var(--e)))) scale(calc(1 - 0.45 * var(--e)));
+    }
+    /* The card grows in 0.45→0.65, then the six departments land one by one 0.6→0.8 */
+    .chaos-one { --c: clamp(0, (var(--p, 0) - 0.45) / 0.2, 1); opacity: var(--c); scale: calc(0.88 + 0.12 * var(--c)); }
+    .chaos-dept { --t: clamp(0, (var(--p, 0) - 0.6 - var(--d) * 0.03) / 0.08, 1); opacity: var(--t); translate: 0 calc((1 - var(--t)) * 8px); }
+    .chaos-dept svg { color: var(--accent-text); }
+    .chaos-arrow { display: none !important; }
+  }
   /* Tool positions: scattered left (desktop) or top (phone); the card right or bottom */
   .chaos-stage { --tx: 50; --ty: 80; }
   .chaos-tool:nth-child(1) { --x: 28; --y: 8; --r: -6deg; --d: 0s; }
@@ -429,9 +448,6 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .hero-shot { transform: none; }
     .js .frag { opacity: 1; translate: none; }
-    .chaos-tool { transform: rotate(var(--r)); }
-    .js .chaos-one { opacity: 1; scale: 1; }
-    .chaos-arrow { display: block; }
   }
 
   :lang(bn) .text-xs { font-size: 13px; }

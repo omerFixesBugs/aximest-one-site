@@ -5,9 +5,10 @@ import { TypeOnView } from "./scroll";
 import { Photo } from "./ui";
 
 // Coded visuals, only for the early-access modules (BRIEF-v3 §2); real screenshots everywhere else.
-// Each carries the Early access tag. Sample data, generic names; aria-hidden (the figure describes it).
+// Sample data, generic names; aria-hidden (the figure describes it).
 type M = Content["mock"];
-const panel = "rounded-[18px] border border-white/10 bg-ink-2 p-4 text-[14px] text-[#f4f4f2] shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)]";
+// .noir: mockups are app screens, dark in both site modes (like the real screenshots).
+const panel = "noir rounded-[18px] border border-white/10 bg-ink-2 p-4 text-[14px] text-[#f4f4f2] shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)]";
 
 /** AI Business Assistant: the answer types itself in when it scrolls into view (`typing`). */
 export function AiChat({ m, typing }: { m: M; typing?: boolean }) {

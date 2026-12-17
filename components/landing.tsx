@@ -1,10 +1,9 @@
-import {
-  ArrowDown, ArrowRight, BadgePercent, CircleCheck, FileSpreadsheet, History, KeyRound, Lock, ShieldCheck, Wallet,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, BadgePercent, CircleCheck, FileSpreadsheet, History, KeyRound, Lock, ShieldCheck, Wallet } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { content, fill, num, path, to, type Locale } from "@/lib/site";
 import { site, type Group } from "@/site.config";
 import { deptHref, groups } from "./Header";
+import { ModuleIcon } from "./icons";
 import { AiChat, SocialPost, StoreCard, Studio } from "./mockups";
 import { FilterChips, ScrollSection } from "./scroll";
 import { Ctas, EarlyJoin, Icon, IndustryCard, LinkArrow, ModuleCard, Photo, Reveal, SectionHead, Shot, Words } from "./ui";
@@ -16,7 +15,9 @@ export function Hero({ locale: l }: { locale: Locale }) {
   const c = content(l);
   const frag = (style: CSSProperties, children: ReactNode, cls = "") => (
     <div className={`frag ${cls}`} style={style} aria-hidden="true">
-      <div className="card flex items-center gap-3 px-3.5 py-2.5 text-[13px] shadow-[0_24px_60px_-20px_rgb(0_0_0/0.9)] md:px-4 md:py-3 md:text-[15px]">{children}</div>
+      <div className="card flex items-center gap-3 px-3.5 py-2.5 text-[13px] shadow-[0_24px_60px_-20px_rgb(0_0_0/0.9)] md:px-4 md:py-3 md:text-[15px]">
+        {children}
+      </div>
     </div>
   );
   return (
@@ -139,9 +140,7 @@ export function DeptPoints({ g, l, className = "" }: { g: Group; l: Locale; clas
       {it.points.map((p) => (
         <li key={p} className="flex gap-3">
           <span className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-          <span>
-            {p}
-          </span>
+          <span>{p}</span>
         </li>
       ))}
     </ul>
@@ -213,32 +212,47 @@ export function ModuleDirectory({ locale: l, head = true }: { locale: Locale; he
 export function Chaos({ locale: l }: { locale: Locale }) {
   const c = content(l);
   return (
-    <ScrollSection offset={["start 30%", "end 70%"]} className="section overflow-x-clip" aria-labelledby="chaos-title">
-      <div className="wrap grid items-center gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:gap-16">
-        <SectionHead id="chaos-title" eyebrow={c.chaos.eyebrow} title={c.chaos.title} sub={c.chaos.sub} className="!mb-0" />
-        <div className="chaos-stage" aria-hidden="true">
-          {c.chaos.chips.map((t) => (
-            <div key={t} className="chaos-tool">
-              <span className="card px-4 py-3 text-[15px] whitespace-nowrap text-fg-2 md:px-5 md:text-[16px]">{t}</span>
-            </div>
-          ))}
-          <div className="chaos-one w-[min(86%,340px)]">
-            <div className="card glow p-6 shadow-[0_40px_100px_-30px_rgb(91_92_246/0.55)]">
-              <div className="flex items-center gap-3">
-                <span className="tile">
-                  <svg viewBox="2 4 78 90" width="20" height="23" aria-hidden="true">
-                    <polygon points="50,50 30,8 6,90 50,50 76,26 62,75" fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <span className="text-[20px] font-medium">{c.mock.chaosCard}</span>
+    <ScrollSection offset={["start start", "end end"]} className="section chaos overflow-x-clip" aria-labelledby="chaos-title">
+      <div className="chaos-pin">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:gap-16">
+          <SectionHead id="chaos-title" eyebrow={c.chaos.eyebrow} title={c.chaos.title} sub={c.chaos.sub} className="!mb-0" />
+          <div className="chaos-stage" aria-hidden="true">
+            {c.chaos.chips.map((t) => (
+              <div key={t} className="chaos-tool">
+                <span className="card px-4 py-3 text-[15px] whitespace-nowrap text-fg-2 md:px-5 md:text-[16px]">{t}</span>
               </div>
-              <p className="mt-4 text-[16px] leading-relaxed text-fg-2">{c.chaos.card}</p>
+            ))}
+            <div className="chaos-one w-[min(88%,420px)]">
+              <div className="card glow p-6 shadow-[0_40px_100px_-30px_rgb(91_92_246/0.55)]">
+                <div className="flex items-center gap-3">
+                  <span className="tile">
+                    <svg viewBox="2 4 78 90" width="20" height="23" aria-hidden="true">
+                      <polygon points="50,50 30,8 6,90 50,50 76,26 62,75" fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <span className="text-[20px] font-medium">{c.mock.chaosCard}</span>
+                </div>
+                <p className="mt-4 text-[16px] leading-relaxed text-fg-2">{c.chaos.card}</p>
+                {/* The six departments that replace the six tools */}
+                <ul className="mt-5 grid grid-cols-3 gap-2">
+                  {groups.map((g, i) => (
+                    <li
+                      key={g}
+                      className="chaos-dept flex items-center gap-2 rounded-[10px] border border-[var(--line)] px-2.5 py-2 text-[14px]"
+                      style={{ "--d": i } as CSSProperties}
+                    >
+                      <ModuleIcon name={site.modules.find((m) => m.group === g)!.icon} size={14} />
+                      {c.groups[g].name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
+            <span className="chaos-arrow absolute top-[66%] left-1/2 -translate-x-1/2 text-fg-3 md:top-1/2 md:left-[54%] md:-translate-y-1/2">
+              <ArrowDown size={28} strokeWidth={1.25} className="md:hidden" />
+              <ArrowRight size={28} strokeWidth={1.25} className="hidden md:block" />
+            </span>
           </div>
-          <span className="chaos-arrow absolute top-[66%] left-1/2 -translate-x-1/2 text-fg-3 md:top-1/2 md:left-[54%] md:-translate-y-1/2">
-            <ArrowDown size={28} strokeWidth={1.25} className="md:hidden" />
-            <ArrowRight size={28} strokeWidth={1.25} className="hidden md:block" />
-          </span>
         </div>
       </div>
     </ScrollSection>
@@ -275,7 +289,14 @@ export function Bento({ locale: l }: { locale: Locale }) {
       <div className="wrap">
         <SectionHead id="bento-title" eyebrow={c.bento.eyebrow} title={c.bento.title} />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {tile("profit", "lg:row-span-2", <div className="flex h-[340px] justify-center overflow-hidden px-6 sm:h-[420px] lg:h-auto lg:max-h-[640px] md:px-10"><Shot name="phone" alt="" className="w-full max-w-[300px] self-start !rounded-b-none" sizes="300px" /></div>, 0)}
+          {tile(
+            "profit",
+            "lg:row-span-2",
+            <div className="flex h-[340px] justify-center overflow-hidden px-6 sm:h-[420px] lg:h-auto lg:max-h-[640px] md:px-10">
+              <Shot name="phone" alt="" className="w-full max-w-[300px] self-start !rounded-b-none" sizes="300px" />
+            </div>,
+            0,
+          )}
           {tile("sizes", "sm:col-span-2", crop("crop-variants"), 1)}
           {tile("payments", "lg:row-span-2", crop("crop-payments"), 2)}
           {tile("audit", "", big(History), 3)}
