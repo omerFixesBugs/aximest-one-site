@@ -8,10 +8,9 @@ export const dynamic = "force-static";
 
 export async function GET() {
   const dir = process.cwd();
-  const [light, medium, logo] = await Promise.all([
-    readFile(join(dir, "assets/og/outfit-300.ttf")),
+  const [medium, logo] = await Promise.all([
     readFile(join(dir, "assets/og/outfit-500.ttf")),
-    readFile(join(dir, "brand/aximest-lockup-black.png")),
+    readFile(join(dir, "brand/aximest-lockup-white.png")),
   ]);
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
   return new ImageResponse(
@@ -24,51 +23,29 @@ export async function GET() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "linear-gradient(140deg, #EAF3F1 0%, #E7ECF7 42%, #ECE8F7 100%)",
+          background: "#05060A",
           fontFamily: "Outfit",
-          color: "#111218",
+          color: "#F4F4F2",
           position: "relative",
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logoSrc} width={291} height={80} alt="" />
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 34, fontWeight: 500, color: "#3F3FD9" }}>Aximest One</div>
-          {/* One line per sentence, one span per word. The OG renderer skips Outfit's kerning, which leaves
-              a wide gap after "r" ("Your whole"), so words ending in "r" get a small negative margin. */}
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 88, fontWeight: 300, letterSpacing: -4, lineHeight: 1.02, marginTop: 12 }}>
-            {en.hero.title.split(/(?<=\.) /).map((line) => (
-              <div key={line} style={{ display: "flex", gap: 20 }}>
-                {line.split(" ").map((w, i) => (
-                  <span key={i} style={{ marginRight: w.endsWith("r") ? -14 : 0 }}>
-                    {w}
-                  </span>
-                ))}
-              </div>
+          <div style={{ fontSize: 24, fontWeight: 500, color: "#7C8093", letterSpacing: 4 }}>AXIMEST ONE · BUSINESS OPERATING SYSTEM</div>
+          <div style={{ display: "flex", flexWrap: "wrap", maxWidth: 1000, columnGap: 22, fontSize: 84, fontWeight: 500, letterSpacing: -3.5, lineHeight: 1.02, marginTop: 16 }}>
+            {en.hero.title.split(" ").map((w, i) => (
+              <span key={i}>{w}</span>
             ))}
           </div>
         </div>
-        <div
-          style={{
-            position: "absolute",
-            right: -120,
-            bottom: -120,
-            width: 520,
-            height: 520,
-            borderRadius: 999,
-            background: "#5B5CF6",
-            display: "flex",
-          }}
-        />
-        <div style={{ position: "absolute", right: -40, bottom: -40, width: 360, height: 360, borderRadius: 999, border: "2px solid rgba(255,255,255,.25)", display: "flex" }} />
-        <div style={{ position: "absolute", right: 40, bottom: 40, width: 200, height: 200, borderRadius: 999, border: "2px solid rgba(255,255,255,.2)", display: "flex" }} />
+        <div style={{ position: "absolute", right: -260, top: -200, width: 760, height: 760, borderRadius: 999, background: "radial-gradient(closest-side, rgba(91,92,246,.45), rgba(5,6,10,0))", display: "flex" }} />
       </div>
     ),
     {
       width: 1200,
       height: 630,
       fonts: [
-        { name: "Outfit", data: light, weight: 300 },
         { name: "Outfit", data: medium, weight: 500 },
       ],
     },

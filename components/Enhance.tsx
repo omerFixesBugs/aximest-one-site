@@ -1,7 +1,8 @@
 "use client";
 import { useEffect } from "react";
 
-// The only client JS: solid header after 24px, scroll reveal, hero total count-up.
+// Vanilla enhancements: solid header after 24px, reveal on scroll (blocks and headline words),
+// the card spotlight, and Lenis smooth scrolling (loaded when idle; never under reduced motion).
 export default function Enhance() {
   useEffect(() => {
     const header = document.querySelector(".site-header");
@@ -12,31 +13,41 @@ export default function Enhance() {
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
+          if (!e.isIntersecting) return;
+          e.target.classList.add("in");
+          io.unobserve(e.target);
         }),
-      { rootMargin: "0px 0px -8% 0px" },
+      { rootMargin: "0px 0px -10% 0px" },
     );
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    document.querySelectorAll(".reveal, .words").forEach((el) => io.observe(el));
 
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
-        const to = Number(el.dataset.count);
-        const t0 = performance.now();
-        const step = (t: number) => {
-          const p = Math.min(1, (t - t0) / 900);
-          el.textContent = Math.round(to * (1 - (1 - p) ** 3)).toLocaleString("en-IN");
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
+    // Spotlight: the light follows the pointer inside .spot cards.
+    const onMove = (e: PointerEvent) => {
+      const card = (e.target as Element | null)?.closest?.<HTMLElement>(".spot");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+
+    let lenis: { destroy(): void } | undefined;
+    let idle = 0;
+    if (matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine)").matches) {
+      const start = () =>
+        import("lenis").then(({ default: Lenis }) => {
+          // prevent: an open dropdown list scrolls itself (Lenis would otherwise swallow the wheel).
+          lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.12, prevent: (node) => node.closest("select") !== null });
+        });
+      idle = typeof requestIdleCallback === "function" ? requestIdleCallback(start, { timeout: 2500 }) : window.setTimeout(start, 1500);
     }
 
     return () => {
       window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointermove", onMove);
       io.disconnect();
+      if (typeof cancelIdleCallback === "function") cancelIdleCallback(idle);
+      lenis?.destroy();
     };
   }, []);
   return null;
