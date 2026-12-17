@@ -31,9 +31,9 @@ export default function Shops({ locale: l }: { locale: Locale }) {
                   <Icon size={24} strokeWidth={1.75} aria-hidden="true" />
                   <ArrowCircle />
                 </span>
-                <span className="mt-auto pt-6 text-[20px] leading-tight">{s.name[l]}</span>
-                <span className="mt-1 text-[15px] text-[#2a2d38]">{c.shops.desc[s.id]}</span>
-                <span className="status status-ok mt-3 self-start">{c.badge.ready}</span>
+                <span className="pt-5 text-[20px] leading-tight">{s.name[l]}</span>
+                <span className="mt-1 mb-4 text-[15px] text-[#2a2d38]">{c.shops.desc[s.id]}</span>
+                <span className="status status-ok mt-auto self-start">{c.badge.ready}</span>
               </a>
             </Reveal>
           );
@@ -46,12 +46,12 @@ export default function Shops({ locale: l }: { locale: Locale }) {
                 <Icon size={24} strokeWidth={1.75} aria-hidden="true" />
                 <SoonBadge>{c.badge.soon}</SoonBadge>
               </span>
-              <span className="mt-auto pt-6 text-[20px] leading-tight">{s.name[l]}</span>
-              <span className="mt-1 text-[15px]">{c.shops.desc[s.id]}</span>
+              <span className="pt-5 text-[20px] leading-tight">{s.name[l]}</span>
+              <span className="mt-1 mb-4 text-[15px]">{c.shops.desc[s.id]}</span>
               <a
                 href={waLink(fill(c.shops.earlyMessage, { shop: s.name[l] }))}
                 {...ext}
-                className="mt-3 inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-[var(--accent-soft)] px-4 text-[15px] font-medium text-accent-text hover:bg-white"
+                className="mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-[var(--accent-soft)] px-4 text-[15px] font-medium text-accent-text hover:bg-white"
               >
                 {c.cta.earlyAccess}
               </a>
@@ -64,8 +64,8 @@ export default function Shops({ locale: l }: { locale: Locale }) {
               <MessageCircle size={24} strokeWidth={1.75} aria-hidden="true" />
               <ArrowCircle />
             </span>
-            <span className="mt-auto pt-6 text-[20px] leading-tight">{c.shops.other.title}</span>
-            <span className="mt-1 text-[15px] font-medium text-accent-text">{c.shops.other.text}</span>
+            <span className="pt-5 text-[20px] leading-tight">{c.shops.other.title}</span>
+            <span className="mt-auto pt-4 text-[15px] font-medium text-accent-text">{c.shops.other.text}</span>
           </a>
         </Reveal>
       </ul>

@@ -129,7 +129,7 @@ const en = {
       wholesale: "Wholesalers and distributors.",
     } as Record<string, string>,
     other: { title: "Don't see your shop?", text: "Talk to us" },
-    earlyMessage: "Hi, my shop is in {shop}. I'd like early access to Aximest One.",
+    earlyMessage: "Hi, my shop type is {shop}. I'd like early access to Aximest One.",
   },
   coming: {
     title: "Coming soon to Aximest One",

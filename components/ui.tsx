@@ -3,12 +3,12 @@ import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { isExternal } from "@/lib/site";
 
-export function Cta({ href, children, small }: { href: string; children: ReactNode; small?: boolean }) {
+export function Cta({ href, children, small, onDark }: { href: string; children: ReactNode; small?: boolean; onDark?: boolean }) {
   const ext = isExternal(href);
   return (
     <a
       href={href}
-      className={small ? "cta !min-h-12 !py-1 !pl-5 text-[15px]" : "cta"}
+      className={`cta ${onDark ? "cta-on-dark" : ""} ${small ? "!min-h-12 !py-1 !pl-5 text-[15px]" : ""}`}
       {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {children}

@@ -44,6 +44,10 @@ npm run typecheck
 - `plans[].priceBDT` and `plans[].points`: `null` / empty, so the cards show "Ask us"
 - `legal.terms` / `legal.privacy`: empty, so the links are hidden
 
+## Performance budget
+
+Lighthouse mobile 95+ is the budget, for Performance, Accessibility, Best Practices and SEO. This replaces the brief's 80 KB JavaScript line: Next.js and React's own runtime is about 180 KB gzipped, and we don't strip it after the build.
+
 ## Deploy (Netlify or Cloudflare Pages)
 
 Connect the GitHub repo. Build command `npm run build`, output folder `out`, Node 20 or newer. Both hosts give each PR a preview URL. Both serve `/clothing` from `clothing.html` and use `404.html` for unknown paths, with no extra config.

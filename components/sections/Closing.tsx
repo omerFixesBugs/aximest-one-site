@@ -1,5 +1,5 @@
 import { Plus } from "lucide-react";
-import { content, fill, primaryCta, waLink, type Locale } from "@/lib/site";
+import { content, fill, num, primaryCta, waLink, type Locale } from "@/lib/site";
 import { site } from "@/site.config";
 import { waDisplay } from "../Footer";
 import { Cta, Reveal } from "../ui";
@@ -16,7 +16,7 @@ export function HowToStart({ locale: l }: { locale: Locale }) {
       <ol className="grid gap-4 md:grid-cols-3">
         {steps.map((s, i) => (
           <Reveal as="li" i={i} key={s} className="glass flex flex-col p-7">
-            <span className="num text-[54px] leading-none text-accent-text">{i + 1}</span>
+            <span className="num text-[54px] leading-none text-accent-text">{num(l, i + 1)}</span>
             <span className="mt-6 text-[19px] leading-snug">{s}</span>
           </Reveal>
         ))}
@@ -74,7 +74,9 @@ export function FinalCta({ locale: l }: { locale: Locale }) {
           {c.final.title}
         </h2>
         <div className="mt-10 flex justify-center">
-          <Cta href={cta.href}>{cta.label}</Cta>
+          <Cta href={cta.href} onDark>
+            {cta.label}
+          </Cta>
         </div>
         <p className="mt-6 text-dark-fg-2">
           {c.final.whatsapp}{" "}

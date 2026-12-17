@@ -31,11 +31,21 @@ export async function GET() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logoSrc} width={233} height={64} alt="" />
+        <img src={logoSrc} width={291} height={80} alt="" />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 34, fontWeight: 500, color: "#3F3FD9" }}>Aximest One</div>
-          <div style={{ fontSize: 88, fontWeight: 300, letterSpacing: "-0.045em", lineHeight: 1.02, marginTop: 12, maxWidth: 760 }}>
-            {en.hero.title}
+          {/* One line per sentence, one span per word. The OG renderer skips Outfit's kerning, which leaves
+              a wide gap after "r" ("Your whole"), so words ending in "r" get a small negative margin. */}
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 88, fontWeight: 300, letterSpacing: -4, lineHeight: 1.02, marginTop: 12 }}>
+            {en.hero.title.split(/(?<=\.) /).map((line) => (
+              <div key={line} style={{ display: "flex", gap: 20 }}>
+                {line.split(" ").map((w, i) => (
+                  <span key={i} style={{ marginRight: w.endsWith("r") ? -14 : 0 }}>
+                    {w}
+                  </span>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
         <div

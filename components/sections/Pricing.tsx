@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { content, fill, primaryCta, taka, waLink, type Locale } from "@/lib/site";
+import { content, fill, num, primaryCta, taka, waLink, type Locale } from "@/lib/site";
 import { site } from "@/site.config";
 import { ArrowCircle, Cta, Reveal } from "../ui";
 
@@ -27,7 +27,7 @@ export function PlanCards({ locale: l }: { locale: Locale }) {
             )}
             {site.trialDays !== null && (
               <p className="mt-4">
-                <span className="badge-soon">{fill(c.pricing.trial, { n: site.trialDays })}</span>
+                <span className="badge-soon">{fill(c.pricing.trial, { n: num(l, site.trialDays) })}</span>
               </p>
             )}
             {p.points[l].length > 0 && (

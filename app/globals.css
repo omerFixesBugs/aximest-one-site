@@ -199,6 +199,9 @@ h1, h2, h3 { font-weight: 300; }
   transition: transform 0.25s ease-out;
   flex: none;
 }
+/* Frost-dark CTA, for the dark band: accent pill, white circle with accent arrow */
+.cta-on-dark { background: var(--accent); color: var(--on-accent); box-shadow: 0 16px 44px -16px rgba(91, 92, 246, 0.75); }
+.cta-on-dark .cta-circle { background: #fff; color: var(--accent); }
 .cta:hover { transform: translateY(-2px); }
 .cta:hover .cta-circle { transform: rotate(45deg); }
 @media (min-width: 768px) {
@@ -252,6 +255,10 @@ a:hover > .arrow-circle, a:hover .arrow-circle { transform: rotate(45deg); backg
     radial-gradient(circle, transparent 69%, rgba(255, 255, 255, 0.1) 69.5%, rgba(255, 255, 255, 0.1) 70.5%, transparent 71%);
   pointer-events: none;
 }
+
+/* "One" next to the AXIMEST lockup: Outfit 500, cap height = the lockup's letters
+   (135/512 of the 36px-tall lockup = 9.5px). Tuned in the browser; see Header.tsx. */
+.product-name { font-family: var(--font-outfit), sans-serif; font-weight: 500; font-size: 13.5px; line-height: 1; letter-spacing: 0; margin-left: 9px; }
 
 /* Header: transparent, solid after 24px scroll (data-scrolled set by Enhance) */
 .site-header { transition: background 0.2s, border-color 0.2s; border-bottom: 1px solid transparent; }

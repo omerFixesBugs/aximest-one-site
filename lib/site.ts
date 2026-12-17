@@ -19,6 +19,9 @@ export function path(l: Locale, page: PageKey, hash = "") {
 /** ৳ + en-IN lakh grouping: 125000 → "৳1,25,000". */
 export const taka = (n: number) => "৳" + n.toLocaleString("en-IN");
 
+/** Plain counts in copy: Bangla digits on /bn (৭), Latin on /. Money and mockups stay Latin (use taka). */
+export const num = (l: Locale, n: number) => n.toLocaleString(l === "bn" ? "bn-BD" : "en-US");
+
 export const fill = (s: string, vars: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
 

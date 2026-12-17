@@ -26,6 +26,11 @@ export default function Header({ locale: l, page }: { locale: Locale; page: Page
       <div className="wrap flex h-[76px] items-center gap-3">
         <a href={path(l, "home")} className="mr-auto flex shrink-0 items-center py-2 xl:mr-0" aria-label="Aximest One">
           <Logo />
+          {/* The lockup PNG has ~7px of side padding, so the divider needs no left margin. */}
+          <span className="h-[18px] w-px bg-[rgba(17,18,24,0.22)]" aria-hidden="true" />
+          <span className="product-name" aria-hidden="true">
+            One
+          </span>
         </a>
 
         <nav aria-label={c.a11y.mainNav} className="nav-pill pill mx-auto hidden gap-0.5 p-1 xl:flex">

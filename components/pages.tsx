@@ -1,6 +1,6 @@
 import { Check, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { ReactNode } from "react";
-import { content, fill, primaryCta, waLink, type Locale, type PageKey } from "@/lib/site";
+import { content, fill, num, primaryCta, waLink, type Locale, type PageKey } from "@/lib/site";
 import { site } from "@/site.config";
 import Footer, { telHref, waDisplay } from "./Footer";
 import Header from "./Header";
@@ -60,7 +60,7 @@ export function PricingPage({ locale: l }: { locale: Locale }) {
   const payment = site.features.find((x) => x.id === "payment");
   const faq = [
     { q: f.priceQ, a: anyNull ? f.priceAskA : f.priceSetA },
-    { q: f.trialQ, a: site.trialDays !== null ? fill(f.trialSetA, { n: site.trialDays }) : f.trialSoonA },
+    { q: f.trialQ, a: site.trialDays !== null ? fill(f.trialSetA, { n: num(l, site.trialDays) }) : f.trialSoonA },
     { q: f.onlineQ, a: payment?.status === "ready" ? f.onlineReadyA : f.onlineSoonA },
   ];
   return (
