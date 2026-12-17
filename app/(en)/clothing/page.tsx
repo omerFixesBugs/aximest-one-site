@@ -1,8 +1,9 @@
-import { ClothingPage } from "@/components/pages";
+import { RedirectPage } from "@/components/pages";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("en", "clothing");
+// Moved to /industries#fashion; kept as a static redirect for old links.
+export const metadata = { ...pageMeta("en", "clothing"), robots: { index: false, follow: true } };
 
 export default function Page() {
-  return <ClothingPage locale="en" />;
+  return <RedirectPage locale="en" />;
 }

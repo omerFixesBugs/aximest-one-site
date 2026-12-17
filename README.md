@@ -1,6 +1,6 @@
 # aximestone.com
 
-The marketing site for Aximest One. A fully static Next.js export: English at `/`, Bangla at `/bn`. The brief is in [BRIEF.md](BRIEF.md).
+The marketing site for Aximest One. A fully static Next.js export: English at `/`, Bangla at `/bn`. The brief is [BRIEF-v2.md](BRIEF-v2.md) (it replaces most of [BRIEF.md](BRIEF.md)). Pages: `/`, `/platform`, `/industries`, `/pricing`, `/contact`, each also under `/bn`. `/clothing` redirects to `/industries#fashion`.
 
 ## Run and build
 
@@ -16,18 +16,23 @@ npm run typecheck
 
 | What | File |
 |---|---|
-| Contact details, prices, trial, shop types, coming-soon features | `site.config.ts` |
+| Contact details, prices, trial, modules, industries | `site.config.ts` |
 | All English copy | `content/en.ts` |
 | All Bangla copy | `content/bn.ts` (must have the same shape as `en.ts`; `tsc` fails if a string is missing) |
-| Product mockups (one component each, easy to swap for real screenshots) | `components/mockups/` |
-| Sections and pages | `components/sections/`, `components/pages.tsx` |
+| Product mockups (one component each, easy to swap for real screenshots) | `components/mockups.tsx` |
+| Landing sections | `components/landing.tsx`, `components/closing.tsx` |
+| Pages | `components/pages.tsx` |
+| Module icons (lucide names used in config) | `components/icons.tsx` |
+| Photos (Pexels, self-hosted WebP, 800 and 1600 px wide) | `public/photos/`, credits in `docs/photo-credits.md` |
 | Routes | `app/(en)/…` and `app/(bn)/bn/…` (two root layouts, so `<html lang>` is right on each) |
 | 404 | `app/global-not-found.tsx` (needs `experimental.globalNotFound` with two root layouts) |
 | OG image (1200×630) | `app/og.png/route.tsx`, built at build time |
 
 ### Common edits
 
-- **A shop type or feature ships:** change its `status` from `"soon"` to `"ready"` in `site.config.ts`. The badge goes away, the tile moves into the ready group, and the FAQ answer updates.
+- **A module or industry ships:** change its `status` from `"early"` to `"live"` in `site.config.ts`. The Early access tag and "Join early access" link disappear everywhere (grid, tabs, AI band, footer, pricing, FAQ). Never write "coming soon": "Early access" is the only wording.
+- **New module:** add an entry to `modules` (pick a lucide icon and add its import to `components/icons.tsx`). The stats count updates by itself.
+- **Plan comparison:** list module ids in `plans[].modules`. Once any plan has modules, `/pricing` shows the comparison table instead of the module list.
 - **Self signup goes live:** set `signupLive: true`. Every CTA becomes "Start free trial", linking to `appUrl + "/signup"`, and "How you start" switches to the signup steps.
 - **Prices or trial decided:** fill `priceBDT`, `points` and `trialDays`. A `null` price shows "Ask us".
 - **Testimonials:** add entries to `testimonials.items` in both content files, with `permission: true`. Real quotes only.
@@ -41,16 +46,16 @@ npm run typecheck
 - `address.en` / `address.bn`: empty, so the office block and map link are hidden
 - `facebook`: empty, so the Facebook links are hidden
 - `trialDays`: `null`, so the trial line is hidden
-- `plans[].priceBDT` and `plans[].points`: `null` / empty, so the cards show "Ask us"
+- `plans[].priceBDT`, `plans[].points` and `plans[].modules`: `null` / empty, so the cards show "Ask us" and `/pricing` lists the modules instead of a comparison table
 - `legal.terms` / `legal.privacy`: empty, so the links are hidden
 
 ## Performance budget
 
-Lighthouse mobile 95+ is the budget, for Performance, Accessibility, Best Practices and SEO. This replaces the brief's 80 KB JavaScript line: Next.js and React's own runtime is about 180 KB gzipped, and we don't strip it after the build.
+Lighthouse mobile 90+ on `/` and `/bn` (photos and motion cost a few points), and 100 for Accessibility and SEO. This replaces the brief's 80 KB JavaScript line: Next.js and React's own runtime is about 180 KB gzipped, and we don't strip it after the build.
 
 ## Deploy (Netlify or Cloudflare Pages)
 
-Connect the GitHub repo. Build command `npm run build`, output folder `out`, Node 20 or newer. Both hosts give each PR a preview URL. Both serve `/clothing` from `clothing.html` and use `404.html` for unknown paths, with no extra config.
+Connect the GitHub repo. Build command `npm run build`, output folder `out`, Node 20 or newer. Both hosts give each PR a preview URL. Both serve `/platform` from `platform.html` and use `404.html` for unknown paths, with no extra config.
 
 ## DNS (for Omer; not done by the build)
 
@@ -64,6 +69,10 @@ Only touch the root (`aximestone.com`) and `www`:
    - **`www`:** `CNAME www → <site>.netlify.app` or `<project>.pages.dev`.
 3. Delete or replace only the old `@` and `www` records if they conflict. Leave `app` and every other record (MX, TXT and so on) untouched.
 4. Wait for the host to issue HTTPS, then set `www` to redirect to the root.
+
+## Motion
+
+CSS does the aurora, floating cards, marquee and scroll reveals; `components/Enhance.tsx` adds the count-ups and hero parallax. `motion` is used only for the sliding pill in the feature tabs, and its features load lazily. With `prefers-reduced-motion` everything is static.
 
 ## Fonts
 

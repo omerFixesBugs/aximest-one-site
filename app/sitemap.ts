@@ -4,7 +4,7 @@ import { site } from "@/site.config";
 
 export const dynamic = "force-static";
 
-const pages: PageKey[] = ["home", "clothing", "pricing", "contact"];
+const pages: PageKey[] = ["home", "platform", "industries", "pricing", "contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.flatMap((p) =>

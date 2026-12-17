@@ -37,10 +37,10 @@ export async function GET() {
           {/* One line per sentence, one span per word. The OG renderer skips Outfit's kerning, which leaves
               a wide gap after "r" ("Your whole"), so words ending in "r" get a small negative margin. */}
           <div style={{ display: "flex", flexDirection: "column", fontSize: 88, fontWeight: 300, letterSpacing: -4, lineHeight: 1.02, marginTop: 12 }}>
-            {en.hero.title.split(/(?<=\.) /).map((line) => (
+            {[en.hero.titleA + en.hero.titleGrad, en.hero.titleB.trim()].map((line) => (
               <div key={line} style={{ display: "flex", gap: 20 }}>
                 {line.split(" ").map((w, i) => (
-                  <span key={i} style={{ marginRight: w.endsWith("r") ? -14 : 0 }}>
+                  <span key={i} style={{ marginRight: w.endsWith("r") ? -14 : 0, color: line.includes(en.hero.titleGrad) && en.hero.titleGrad.includes(w) ? "#5B3FE0" : "#111218" }}>
                     {w}
                   </span>
                 ))}
@@ -56,7 +56,7 @@ export async function GET() {
             width: 520,
             height: 520,
             borderRadius: 999,
-            background: "#5B5CF6",
+            background: "linear-gradient(135deg, #5B5CF6, #8B5CF6 55%, #C084FC)",
             display: "flex",
           }}
         />

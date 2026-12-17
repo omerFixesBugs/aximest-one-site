@@ -15,18 +15,18 @@ export default function GlobalNotFound() {
     <html lang="en" className={`${outfit.variable} ${hind.variable}`}>
       <body>
         <main className="wrap grid min-h-screen place-items-center py-16">
-          <div className="glass w-full max-w-xl p-8 text-center md:p-12">
+          <div className="card w-full max-w-xl p-8 text-center md:p-12">
             <Link href="/" className="inline-block" aria-label="Aximest One">
               <Logo />
             </Link>
-            <p className="num mt-10 text-[96px] leading-none text-accent-text">404</p>
-            <h1 className="mt-6 text-[30px] leading-tight font-light tracking-[-0.03em]">{en.notFound.title}</h1>
+            <p className="num grad-text mt-10 text-[96px] leading-none">404</p>
+            <h1 className="mt-6 text-[30px] leading-tight tracking-[-0.03em]">{en.notFound.title}</h1>
             <p className="mt-2 text-fg-2">{en.notFound.text}</p>
-            <p lang="bn" className="mt-6 text-[22px] leading-snug font-light">{bn.notFound.title}</p>
+            <p lang="bn" className="mt-6 text-[22px] leading-snug">{bn.notFound.title}</p>
             <p lang="bn" className="mt-1 text-fg-2">{bn.notFound.text}</p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <Link href="/" className="btn-quiet">{en.notFound.home}</Link>
-              <Link href="/bn" lang="bn" className="btn-quiet">{bn.notFound.home}</Link>
+              <Link href="/" className="btn btn-secondary btn-sm">{en.notFound.home}</Link>
+              <Link href="/bn" lang="bn" className="btn btn-secondary btn-sm">{bn.notFound.home}</Link>
             </div>
           </div>
         </main>
