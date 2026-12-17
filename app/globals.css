@@ -97,6 +97,32 @@
   a { text-underline-offset: 0.2em; }
   select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%237c8093' stroke-width='1.6'%3E%3Cpath d='m2 4.5 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
   input::placeholder { color: var(--fg-3); }
+  /* Styleable dropdowns (Chrome/Edge 135+): the open list is our own card instead of the OS menu.
+     Other browsers keep their native menu, with the chevron above. */
+  @supports (appearance: base-select) {
+    select, ::picker(select) { appearance: base-select; }
+    select { background-image: none; padding-right: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+    select::picker-icon {
+      content: ""; width: 12px; height: 12px; background: var(--fg-3); transition: rotate 0.3s var(--ease);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='m2 4.5 4 4 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    select:open::picker-icon { rotate: 180deg; }
+    ::picker(select) {
+      margin-block: 6px; padding: 6px; border: 1px solid var(--line-2); border-radius: 14px;
+      background: var(--ink-1); color: var(--fg); box-shadow: 0 24px 60px -20px var(--shadow);
+      max-block-size: min(360px, 60vh); overflow-y: auto; scrollbar-width: thin;
+      opacity: 0; translate: 0 -4px;
+      transition: opacity 0.2s var(--ease), translate 0.25s var(--ease), display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+    }
+    select:open::picker(select) { opacity: 1; translate: 0 0; }
+    @starting-style { select:open::picker(select) { opacity: 0; translate: 0 -4px; } }
+    option { padding: 10px 12px; border-radius: 9px; font-size: 16px; gap: 10px; transition: background-color 0.15s; }
+    option:hover, option:focus-visible { background: var(--hover-bg); }
+    option:checked { color: var(--accent-text); font-weight: 500; }
+    option::checkmark { color: var(--accent-text); }
+    /* The "Choose…" placeholder shows in the closed box only, not in the list */
+    option:disabled { display: none; }
+  }
 }
 
 @layer components {
@@ -209,8 +235,10 @@
   /* Header */
   .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); border-bottom: 1px solid transparent; transition: background-color 0.3s, border-color 0.3s; }
   .site-header[data-scrolled], .site-header:has([data-open]) { background: var(--header-bg); border-bottom-color: var(--line); backdrop-filter: blur(16px) saturate(1.4); }
-  .nav-link { position: relative; display: inline-flex; align-items: center; gap: 5px; height: 40px; padding: 0 12px; border-radius: 10px; font-size: 15px; color: var(--fg-2); transition: color 0.2s, background-color 0.2s; }
+  .nav-link { position: relative; display: inline-flex; white-space: nowrap; align-items: center; gap: 5px; height: 40px; padding: 0 12px; border-radius: 10px; font-size: 15px; color: var(--fg-2); transition: color 0.2s, background-color 0.2s; }
   .nav-link:hover { background: var(--hover-bg); }
+  /* 1024–1279px: the full header just fits with tighter links */
+  @media (max-width: 1279px) { .site-header .nav-link { padding-inline: 8px; } .site-header .nav-link[aria-current="page"]::after, .site-header .nav-link[data-current]::after { left: 8px; right: 8px; } }
   /* The current page gets a short accent line under it */
   .nav-link[aria-current="page"]::after, .nav-link[data-current]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 1px; background: var(--accent); box-shadow: 0 0 8px rgb(91 92 246 / 0.8); }
   .nav-link:hover, .nav-link[aria-expanded="true"], .nav-link[aria-current="page"], .nav-link[data-current] { color: var(--fg); }
@@ -240,6 +268,8 @@
   .faq[open] > :not(summary) { opacity: 1; translate: 0 0; }
 
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  /* Inside the dropdown list the highlighted row is the focus indicator */
+  option:focus-visible { outline: none; border-radius: 9px; background: var(--hover-bg); box-shadow: inset 2px 0 0 var(--accent); }
 
   /* Module directory filter (FilterChips sets data-filter) */
   .chip { height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line-2); font-size: 15px; color: var(--fg-2); transition: color 0.2s, background-color 0.2s, border-color 0.2s; }

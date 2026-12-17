@@ -25,7 +25,7 @@ export default function Header({ locale: l, page, here }: { locale: Locale; page
         {c.a11y.skip}
       </a>
       <div className="wrap flex h-full items-center gap-1">
-        <a href={path(l, "home")} className="mr-auto flex shrink-0 items-center gap-2.5 py-2 lg:mr-8" aria-label="Aximest One">
+        <a href={path(l, "home")} className="mr-auto flex shrink-0 items-center gap-2.5 py-2 lg:mr-4 xl:mr-8" aria-label="Aximest One">
           <Logo />
           <span className="h-4 w-px bg-[var(--line-2)]" aria-hidden="true" />
           <span className="text-[14px] font-medium" aria-hidden="true">
