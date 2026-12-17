@@ -4,7 +4,7 @@ import bn from "@/content/bn";
 import { site } from "@/site.config";
 
 export type Locale = "en" | "bn";
-export type PageKey = "home" | "platform" | "industries" | "pricing" | "contact" | "clothing";
+export type PageKey = "home" | "platform" | "industries" | "pricing" | "contact" | "clothing" | "how" | "security";
 
 export const content = (l: Locale): Content => (l === "bn" ? bn : en);
 
@@ -15,6 +15,8 @@ const slug: Record<PageKey, string> = {
   pricing: "/pricing",
   contact: "/contact",
   clothing: "/clothing",
+  how: "/how-it-works",
+  security: "/security",
 };
 
 /** Path for a page in a locale: ("bn","pricing") → "/bn/pricing", ("en","home") → "/". */
@@ -23,7 +25,7 @@ export function path(l: Locale, page: PageKey, hash = "") {
   return (p || "/") + hash;
 }
 
-/** Session-2 routes (department, industry, how-it-works, security pages): ("bn","/platform/sell") → "/bn/platform/sell". */
+/** Any path in a locale: ("bn","/platform/sell") → "/bn/platform/sell". */
 export const to = (l: Locale, p: string) => (l === "bn" ? "/bn" : "") + p;
 
 /** ৳ + en-IN lakh grouping: 125000 → "৳1,25,000". */
@@ -55,23 +57,30 @@ export const isExternal = (href: string) => /^https?:/.test(href);
 
 export function pageMeta(l: Locale, page: PageKey): Metadata {
   const m = content(l).meta[page];
-  const url = path(l, page);
+  return meta(l, slug[page] || "/", m.title, m.description);
+}
+
+/** Metadata for any page: p is the English path ("/platform/sell"); the Bangla one is derived. */
+export function meta(l: Locale, p: string, title: string, description: string): Metadata {
+  const en = p;
+  const bn = p === "/" ? "/bn" : "/bn" + p;
+  const url = l === "bn" ? bn : en;
   return {
-    title: m.title,
-    description: m.description,
+    title,
+    description,
     alternates: {
       canonical: url,
-      languages: { en: path("en", page), bn: path("bn", page), "x-default": path("en", page) },
+      languages: { en, bn, "x-default": en },
     },
     openGraph: {
-      title: m.title,
-      description: m.description,
+      title,
+      description,
       url,
       siteName: "Aximest One",
       locale: l === "bn" ? "bn_BD" : "en_US",
       type: "website",
       images: [{ url: "/og.png", width: 1200, height: 630, alt: "Aximest One" }],
     },
-    twitter: { card: "summary_large_image", title: m.title, description: m.description, images: ["/og.png"] },
+    twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
   };
 }

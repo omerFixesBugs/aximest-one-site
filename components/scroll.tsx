@@ -102,7 +102,7 @@ export function TypeOnView({ text }: { text: string }) {
 }
 
 /** Platform mega-menu: opens on hover (mouse), click or keyboard; Esc and outside click close it. */
-export function Mega({ label, menuLabel, children }: { label: string; menuLabel: string; children: ReactNode }) {
+export function Mega({ label, menuLabel, current, children }: { label: string; menuLabel: string; current?: boolean; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
@@ -134,7 +134,7 @@ export function Mega({ label, menuLabel, children }: { label: string; menuLabel:
       onPointerLeave={hover(false)}
       onBlur={(e) => !ref.current?.contains(e.relatedTarget as Node) && setOpen(false)}
     >
-      <button type="button" className="nav-link" aria-expanded={open} aria-controls="mega-panel" onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="nav-link" data-current={current || undefined} aria-expanded={open} aria-controls="mega-panel" onClick={() => setOpen((o) => !o)}>
         {label}
         <ChevronDown size={14} strokeWidth={1.75} aria-hidden="true" />
       </button>

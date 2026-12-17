@@ -1,4 +1,4 @@
-import { IndustriesPage } from "@/components/pages";
+import { IndustriesPage } from "@/components/subpages";
 import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta("bn", "industries");

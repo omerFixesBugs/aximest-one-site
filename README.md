@@ -23,7 +23,7 @@ npm run typecheck
 | Coded mockups, only for early-access modules | `components/mockups.tsx` |
 | Scroll-linked sections, mega-menu, filter chips, AI typing (client) | `components/scroll.tsx` |
 | Landing sections | `components/landing.tsx`, `components/closing.tsx` |
-| Pages | `components/pages.tsx` |
+| Pages | `components/pages.tsx` (platform, pricing, contact), `components/subpages.tsx` (department, industry, how it works, security) |
 | Module icons (lucide names used in config) | `components/icons.tsx` |
 | Photos (Pexels, self-hosted WebP, 800 and 1600 px wide) | `public/photos/`, credits in `docs/photo-credits.md` |
 | Routes | `app/(en)/…` and `app/(bn)/bn/…` (two root layouts, so `<html lang>` is right on each) |
@@ -32,7 +32,7 @@ npm run typecheck
 
 ### Common edits
 
-- **A module or industry ships:** change its `status` from `"early"` to `"live"` in `site.config.ts`. The Early access tag and "Join early access" link disappear everywhere (grid, tabs, AI band, footer, pricing, FAQ). Never write "coming soon": "Early access" is the only wording.
+- **A module or industry ships:** change its `status` from `"early"` to `"live"` in `site.config.ts`. The Early access tag and "Join early access" link disappear everywhere (grid, tabs, AI band, footer, pricing, FAQ). Never write "coming soon": "Early access" is the only wording. When an **industry** goes live, also add its `workflows` and `modules` under `industryPage` in both content files (its page needs them).
 - **New module:** add an entry to `modules` (pick a lucide icon and add its import to `components/icons.tsx`). The stats count updates by itself.
 - **Plan comparison:** list module ids in `plans[].modules`. Once any plan has modules, `/pricing` shows the comparison table instead of the module list.
 - **Self signup goes live:** set `signupLive: true`. Every CTA becomes "Start free trial", linking to `appUrl + "/signup"`, and "How you start" switches to the signup steps.

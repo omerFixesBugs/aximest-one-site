@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
-import { content, earlyLink, isExternal, type Locale } from "@/lib/site";
+import { content, earlyLink, isExternal, to, type Locale } from "@/lib/site";
 import shots from "@/lib/shots.json";
-import type { Module } from "@/site.config";
+import type { Industry, Module } from "@/site.config";
 import { ModuleIcon } from "./icons";
 
 type Variant = "primary" | "secondary";
@@ -161,5 +161,32 @@ export function ModuleCard({ l, m, i = 0 }: { l: Locale; m: Module; i?: number }
         <EarlyJoin l={l} m={m} className="mt-auto pt-3 text-[15px]" />
       </div>
     </Reveal>
+  );
+}
+
+/** Photo card for an industry: tag, name, line, and where it leads. */
+export function IndustryCard({ l, x, sizes = "(min-width: 768px) 400px, 76vw", aspect = "aspect-[3/4]" }: { l: Locale; x: Industry; sizes?: string; aspect?: string }) {
+  const c = content(l);
+  return (
+    <a href={to(l, "/industries/" + x.id)} className="card spot group block overflow-hidden">
+      <div className={`ph relative ${aspect} overflow-hidden rounded-[19px]`}>
+        <Photo
+          name={x.photo}
+          alt=""
+          sizes={sizes}
+          className="graded absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
+        />
+        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(5_6_10/0.1)_30%,rgb(5_6_10/0.92))]" aria-hidden="true" />
+        <span className="absolute top-4 left-4 [&_.tag]:bg-black/60 [&_.tag]:backdrop-blur">{x.status === "early" ? <EarlyTag l={l} /> : <ReadyTag l={l} />}</span>
+        <span className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+          <span className="block text-[22px] leading-tight font-medium tracking-[-0.02em] text-[#f4f4f2]">{x.name[l]}</span>
+          <span className="mt-1.5 block text-[15px] leading-snug text-[#c9cbd6]">{x.line[l]}</span>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium text-[#f4f4f2]">
+            {x.status === "early" ? c.cta.joinEarly : c.cta.learnMore}
+            <ArrowRight size={15} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-[3px]" aria-hidden="true" />
+          </span>
+        </span>
+      </div>
+    </a>
   );
 }

@@ -7,7 +7,7 @@ import { site, type Group } from "@/site.config";
 import { deptHref, groups } from "./Header";
 import { AiChat, SocialPost, StoreCard, Studio } from "./mockups";
 import { FilterChips, ScrollSection } from "./scroll";
-import { Button, EarlyJoin, EarlyTag, Icon, LinkArrow, ModuleCard, Photo, ReadyTag, Reveal, SectionHead, Shot, Words } from "./ui";
+import { Button, EarlyJoin, EarlyTag, Icon, IndustryCard, LinkArrow, ModuleCard, Photo, Reveal, SectionHead, Shot, Words } from "./ui";
 
 const mod = (id: string) => site.modules.find((m) => m.id === id)!;
 const isEarly = (id?: string) => !!id && mod(id).status === "early";
@@ -361,26 +361,7 @@ export function Industries({ locale: l }: { locale: Locale }) {
         <ul className="gallery-track">
           {site.industries.map((x) => (
             <li key={x.id} className="gallery-card">
-              <a href={to(l, "/industries/" + x.id)} className="card spot group block overflow-hidden">
-                <div className="ph relative aspect-[3/4] overflow-hidden rounded-[19px]">
-                  <Photo
-                    name={x.photo}
-                    alt=""
-                    sizes="(min-width: 768px) 400px, 76vw"
-                    className="graded absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
-                  />
-                  <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(5_6_10/0.1)_30%,rgb(5_6_10/0.92))]" aria-hidden="true" />
-                  <span className="absolute top-4 left-4 [&_.tag]:bg-black/60 [&_.tag]:backdrop-blur">{x.status === "early" ? <EarlyTag l={l} /> : <ReadyTag l={l} />}</span>
-                  <span className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-                    <span className="block text-[22px] leading-tight font-medium tracking-[-0.02em] text-[#f4f4f2]">{x.name[l]}</span>
-                    <span className="mt-1.5 block text-[15px] leading-snug text-[#c9cbd6]">{x.line[l]}</span>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium text-[#f4f4f2]">
-                      {x.status === "early" ? c.cta.joinEarly : c.cta.learnMore}
-                      <ArrowRight size={15} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-[3px]" aria-hidden="true" />
-                    </span>
-                  </span>
-                </div>
-              </a>
+              <IndustryCard l={l} x={x} />
             </li>
           ))}
         </ul>

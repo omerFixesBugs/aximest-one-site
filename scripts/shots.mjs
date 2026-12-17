@@ -26,6 +26,15 @@ const shots = {
   "crop-variants": ["labels-dark", { left: 40, top: 352, width: 760, height: 330 }],
   "crop-label-settings": ["labels-dark", { left: 1532, top: 270, width: 360, height: 400 }],
   "crop-people": ["overview-dark", { left: 20, top: 1092, width: 1326, height: 268 }],
+  "crop-money-in": ["overview-dark", { left: 904, top: 466, width: 442, height: 360 }],
+  "crop-running-low": ["overview-dark", { left: 904, top: 826, width: 442, height: 266 }],
+  "crop-profit": ["overview-dark", { left: 352, top: 188, width: 340, height: 277 }],
+  "crop-inventory-stats": ["inventory-light", { left: 20, top: 192, width: 1326, height: 150 }],
+  "crop-reports-summary": ["reports-light", { left: 20, top: 292, width: 1326, height: 204 }],
+  "crop-reports-tabs": ["reports-light", { left: 20, top: 118, width: 620, height: 168 }],
+  "crop-register-grid": ["register-dark", { left: 14, top: 164, width: 900, height: 340 }],
+  "crop-cart": ["register-dark", { left: 922, top: 20, width: 420, height: 380 }],
+  "crop-owed": ["overview-dark", { left: 1015, top: 188, width: 331, height: 277 }],
 };
 
 const manifest = {};

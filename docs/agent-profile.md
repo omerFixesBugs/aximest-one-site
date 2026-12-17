@@ -20,5 +20,5 @@
 - Gates: Lighthouse mobile Performance 85+, Accessibility and SEO 100; check 375/768/1366/1920/2560 and reduced motion.
 
 ## Decisions
-- 2026-12-17: v3 session 1 (design system, header/mega-menu, footer, landing, /platform). Session 2: department, industry, how-it-works, security pages; restyle pricing and contact.
+- 2026-12-17: v3 session 1 (design system, header/mega-menu, footer, landing, /platform). Session 2: /platform/[dept], /industries/[id] (early industries: honest vision + generic live capabilities only), how-it-works, security; pricing compare on paper.
 - `--fg-3` is #7C8093 (brief's #6B6F80 fails AA); accent text on dark is #9A9BFB.

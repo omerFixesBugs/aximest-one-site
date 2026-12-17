@@ -7,7 +7,7 @@ import { Button, EarlyTag, Icon, Logo } from "./ui";
 export const groups: Group[] = ["sell", "stock", "money", "people", "grow", "ai"];
 export const deptHref = (l: Locale, g: Group) => to(l, "/platform/" + g);
 
-export default function Header({ locale: l, page }: { locale: Locale; page: PageKey }) {
+export default function Header({ locale: l, page, here }: { locale: Locale; page: PageKey; here?: string }) {
   const c = content(l);
   const cta = primaryCta(l);
   const links = [
@@ -34,12 +34,12 @@ export default function Header({ locale: l, page }: { locale: Locale; page: Page
         </a>
 
         <nav aria-label={c.a11y.mainNav} className="mr-auto hidden items-center lg:flex">
-          <Mega label={c.nav.platform} menuLabel={c.a11y.openMenu}>
+          <Mega label={c.nav.platform} menuLabel={c.a11y.openMenu} current={page === "platform"}>
             <div className="wrap grid grid-cols-[1fr_300px] gap-10 py-10 xl:grid-cols-[1fr_340px]">
               <div className="grid grid-cols-3 gap-x-10 gap-y-10 min-[1800px]:grid-cols-6 min-[1800px]:gap-x-6">
                 {groups.map((g) => (
                   <div key={g}>
-                    <a href={deptHref(l, g)} className="mono block hover:text-[var(--fg)]">
+                    <a href={deptHref(l, g)} className="mono block hover:text-[var(--fg)] aria-[current=page]:text-[var(--fg)]" aria-current={here === "/platform/" + g ? "page" : undefined}>
                       {c.groups[g].name}
                     </a>
                     <ul className="mt-4 space-y-1">
@@ -85,7 +85,7 @@ export default function Header({ locale: l, page }: { locale: Locale; page: Page
           ))}
         </nav>
 
-        <LangSwitch locale={l} page={page} />
+        <LangSwitch locale={l} page={page} here={here} />
         <a href={signInUrl} className="nav-link hidden lg:inline-flex">
           {c.nav.signIn}
         </a>
@@ -144,10 +144,10 @@ export default function Header({ locale: l, page }: { locale: Locale; page: Page
   );
 }
 
-function LangSwitch({ locale, page }: { locale: Locale; page: PageKey }) {
+function LangSwitch({ locale, page, here }: { locale: Locale; page: PageKey; here?: string }) {
   const item = (l: Locale, label: string) => (
     <a
-      href={path(l, page)}
+      href={here ? to(l, here) : path(l, page)}
       hrefLang={l}
       lang={l}
       aria-current={l === locale ? "true" : undefined}

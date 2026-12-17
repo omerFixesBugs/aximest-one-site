@@ -1,17 +1,17 @@
 import { CheckCircle2, Mail, MapPin, MessageCircle, Phone as PhoneIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { content, fill, industryLink, num, path, primaryCta, waLink, type Locale, type PageKey } from "@/lib/site";
+import { content, fill, num, primaryCta, to, waLink, type Locale, type PageKey } from "@/lib/site";
 import { site } from "@/site.config";
 import { FaqList, FinalCta, Faq, PlanCards, PricingPreview, Testimonials } from "./closing";
 import Footer, { telHref, waDisplay } from "./Footer";
 import Header, { deptHref, groups } from "./Header";
 import { Ai, Bento, Chaos, Cred, DeptPoints, DeptVisual, Hero, HowToStart, Industries, ModuleDirectory, Security, Story } from "./landing";
-import { Button, EarlyJoin, EarlyTag, Icon, LinkArrow, ModuleCard, Photo, ReadyTag, Reveal, Words } from "./ui";
+import { Button, EarlyJoin, EarlyTag, Icon, LinkArrow, ModuleCard, Reveal, Words } from "./ui";
 
-function Frame({ locale, page, children }: { locale: Locale; page: PageKey; children: ReactNode }) {
+export function Frame({ locale, page, here, children }: { locale: Locale; page: PageKey; here?: string; children: ReactNode }) {
   return (
     <>
-      <Header locale={locale} page={page} />
+      <Header locale={locale} page={page} here={here} />
       <main id="main">{children}</main>
       <Footer locale={locale} />
     </>
@@ -19,22 +19,23 @@ function Frame({ locale, page, children }: { locale: Locale; page: PageKey; chil
 }
 
 /** Inner-page hero: mono eyebrow, big title revealed by word, lead, CTA. */
-function PageHero({ l, eyebrow, title, sub, cta = true }: { l: Locale; eyebrow?: string; title: string; sub: string; cta?: boolean }) {
+export function PageHero({ l, eyebrow, title, sub, cta = true, children }: { l: Locale; eyebrow?: ReactNode; title: string; sub: string; cta?: boolean; children?: ReactNode }) {
   const p = primaryCta(l);
   return (
     <section className="relative overflow-hidden pt-[clamp(72px,10vw,160px)] pb-[clamp(64px,8vw,128px)]">
       <div aria-hidden="true" className="pointer-events-none absolute -top-[30%] left-1/2 aspect-[2/1] w-[min(140vw,1600px)] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(91_92_246/0.16),transparent)]" />
       <div className="wrap relative">
-        {eyebrow && <p className="mono rise mb-7">{eyebrow}</p>}
+        {eyebrow && <div className="mono rise mb-7">{eyebrow}</div>}
         <h1 className="h-page max-w-[18ch]">
           <Words text={title} load />
         </h1>
         <p className="lead mt-8 max-w-2xl">{sub}</p>
         {cta && (
-          <div className="rise mt-10">
+          <div className="rise mt-10 flex flex-wrap gap-3">
             <Button href={p.href}>{p.label}</Button>
           </div>
         )}
+        {children}
       </div>
     </section>
   );
@@ -132,76 +133,6 @@ export function PlatformPage({ locale: l }: { locale: Locale }) {
   );
 }
 
-/* /industries: photo cards, then a short section per industry */
-export function IndustriesPage({ locale: l }: { locale: Locale }) {
-  const c = content(l);
-  const p = c.industriesPage;
-  const cta = primaryCta(l);
-  const live = site.industries.filter((x) => x.status === "live");
-  const early = site.industries.filter((x) => x.status === "early");
-  return (
-    <Frame locale={l} page="industries">
-      <PageHero l={l} eyebrow={p.eyebrow} title={p.titleA + p.titleGrad + p.titleB} sub={p.sub} />
-      {live.map((x, i) => (
-        <section key={x.id} id={x.id} className={i % 2 === 0 ? "paper" : ""} aria-labelledby={`${x.id}-title`}>
-          <div className="wrap section grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-            <Reveal className={`relative aspect-[4/3] overflow-hidden rounded-[20px] ${i % 2 ? "lg:order-2" : ""}`}>
-              <Photo name={x.photo} alt="" sizes="(min-width:1024px) 640px, 100vw" className="graded absolute inset-0 h-full w-full object-cover" />
-            </Reveal>
-            <div>
-              <ReadyTag l={l} />
-              <h2 id={`${x.id}-title`} className="h-section mt-5">
-                {x.name[l]}
-              </h2>
-              <p className="lead mt-4">{x.line[l]}</p>
-              <ul className="mt-8 space-y-3">
-                {(p.livePoints[x.id] ?? []).map((pt) => (
-                  <li key={pt} className="flex gap-3">
-                    <CheckCircle2 size={22} strokeWidth={1.75} className="mt-0.5 shrink-0 text-accent-text" aria-hidden="true" />
-                    {pt}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-10">
-                <Button href={cta.href}>{cta.label}</Button>
-              </div>
-            </div>
-          </div>
-        </section>
-      ))}
-      <section className="wrap section" aria-labelledby="early-title">
-        <div className="mb-12 max-w-3xl">
-          <EarlyTag l={l} />
-          <h2 id="early-title" className="h-section mt-5">
-            {c.tag.early}
-          </h2>
-          <p className="lead mt-4">{p.earlyText}</p>
-        </div>
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {early.map((x, i) => (
-            <Reveal as="li" i={i % 3} key={x.id} id={x.id} className="card flex flex-col overflow-hidden">
-              <div className="relative aspect-[16/9]">
-                <Photo name={x.photo} alt="" sizes="(min-width:1024px) 400px, (min-width:768px) 50vw, 100vw" className="graded absolute inset-0 h-full w-full object-cover" />
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="flex flex-wrap items-center gap-2 text-[20px] font-medium">
-                  {x.name[l]}
-                  <EarlyTag l={l} />
-                </h3>
-                <p className="mt-2 text-fg-2">{x.line[l]}</p>
-                <LinkArrow href={industryLink(l, x.name[l])} className="mt-auto pt-3">
-                  {c.cta.joinEarly}
-                </LinkArrow>
-              </div>
-            </Reveal>
-          ))}
-        </ul>
-      </section>
-      <FinalCta locale={l} />
-    </Frame>
-  );
-}
-
 /* /pricing */
 export function PricingPage({ locale: l }: { locale: Locale }) {
   const c = content(l);
@@ -219,7 +150,8 @@ export function PricingPage({ locale: l }: { locale: Locale }) {
       <section className="wrap pb-16" aria-label={c.pricing.title}>
         <PlanCards locale={l} />
       </section>
-      <section className="wrap section !pt-12" aria-labelledby="compare-title">
+      <section className="paper section" aria-labelledby="compare-title">
+        <div className="wrap">
         <h2 id="compare-title" className="h-section mb-4">
           {hasTable ? pp.tableTitle : pp.modulesTitle}
         </h2>
@@ -271,8 +203,9 @@ export function PricingPage({ locale: l }: { locale: Locale }) {
             </ul>
           </>
         )}
+        </div>
       </section>
-      <section className="wrap section !pt-8" aria-labelledby="billing-title">
+      <section className="wrap section" aria-labelledby="billing-title">
         <h2 id="billing-title" className="h-section mb-10">
           {pp.faqTitle}
         </h2>
@@ -351,15 +284,15 @@ export function ContactPage({ locale: l }: { locale: Locale }) {
 /* /clothing → /industries#fashion (static host: meta refresh + link) */
 export function RedirectPage({ locale: l }: { locale: Locale }) {
   const c = content(l);
-  const to = path(l, "industries", "#fashion");
+  const dest = to(l, "/industries/fashion");
   return (
     <Frame locale={l} page="clothing">
-      <meta httpEquiv="refresh" content={`0; url=${to}`} />
+      <meta httpEquiv="refresh" content={`0; url=${dest}`} />
       <section className="wrap grid min-h-[50vh] place-items-center py-24 text-center">
         <div>
           <h1 className="h-section">{c.redirect.text}</h1>
           <div className="mt-8">
-            <LinkArrow href={to}>{c.redirect.link}</LinkArrow>
+            <LinkArrow href={dest}>{c.redirect.link}</LinkArrow>
           </div>
         </div>
       </section>

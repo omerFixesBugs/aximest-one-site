@@ -29,6 +29,8 @@ const en = {
       description: "Talk to the Aximest One team on WhatsApp, by phone or by email.",
     },
     clothing: { title: "Fashion & apparel | Aximest One", description: "This page has moved to Industries." },
+    how: { title: "How it works | Aximest One", description: "From a private demo to your first day of selling, with our team. What you need, and how setup works." },
+    security: { title: "Security | Aximest One", description: "Roles, PINs on registered counters, an audit trail, separate data and daily backups." },
     notFound: { title: "Page not found | Aximest One", description: "This page does not exist." },
   },
   a11y: {
@@ -333,6 +335,195 @@ const en = {
       gifts: ["Many small items, by barcode", "Buy X get Y and gift offers", "Shopify products imported"],
     } as Record<string, string[]>,
     earlyText: "Join early access and tell us how your business sells.",
+  },
+  dept: {
+    modules: "{n} modules",
+    solvesTitle: "What it solves",
+    detailTitle: "In detail",
+    stepsTitle: "How it works",
+    modulesTitle: "Modules in {name}",
+    relatedTitle: "Works together with",
+    items: {
+      sell: {
+        solves:
+          "A slow counter loses sales, and a till that doesn't add up loses money. Sell is the checkout your team learns in a day: every item by barcode, every payment method, and a cash count that closes the day cleanly.",
+        features: [
+          { title: "Scan, tap, sold", text: "Scan a barcode or search, then pick the size or colour in one tap. Sell by weight or length too, and use keyboard shortcuts for speed." },
+          { title: "Every way to pay", text: "Cash with change, bKash, Nagad and card, recorded with the TrxID or the last 4 digits. Split one sale across methods, or leave a due on the customer's account." },
+          { title: "Hold, return, exchange", text: "Hold a sale and recall it later. Returns, exchanges, refunds and store credit, right at the counter." },
+          { title: "Discounts under control", text: "Line and whole-sale discounts. Above the cashier's limit, a manager approves with a PIN." },
+          { title: "Offers that apply themselves", text: "Percent off, buy X get Y, bundles and free gifts, applied automatically at checkout." },
+          { title: "Shifts and the Z-report", text: "Open the shift, pay in and pay out, then close with a cash count and a Z-report. The owner can correct a closed shift." },
+          { title: "Receipts and barcode labels", text: "80 mm receipts with your logo, VAT BIN and footer. Labels with name, size or colour and price, on a label printer or an A4 sheet." },
+          { title: "Offline Mode", text: "Keep selling when the internet drops; everything syncs when it's back." },
+        ],
+        steps: [
+          { title: "Scan or search", text: "Add items by barcode or by name, with the size or colour in one tap." },
+          { title: "Take the payment", text: "Any method, or several at once. Dues go to the customer's account." },
+          { title: "Close the shift", text: "Count the cash and print the Z-report. The day adds up." },
+        ],
+      },
+      stock: {
+        solves:
+          "When stock lives in notebooks, you find out it's gone when a customer asks for it. Stock keeps every size and colour, in every outlet and warehouse, live, with a history for every change.",
+        features: [
+          { title: "Every size and colour", text: "Products with sizes and colours, two-level categories and photos. Every variant has its own stock and barcode." },
+          { title: "Stock in every outlet", text: "On hand, reserved, available and in transit, per outlet and warehouse." },
+          { title: "Transfers by scan", text: "Send stock to another branch and receive it by scan. Outlets can request stock, and you can distribute it." },
+          { title: "Know what's running low", text: "Low-stock warnings on the Overview, so you restock or transfer in time." },
+          { title: "Counts and write-offs", text: "Stock counts, adjustments and write-offs for damaged, lost or stolen goods, each one in the item's history." },
+          { title: "Purchase orders and receiving", text: "Purchase orders with advances, and goods received from suppliers with their costs." },
+          { title: "Suppliers, settled", text: "Supplier bills, payments, returns and statements, so you always know what you owe." },
+          { title: "Excel import, with our help", text: "Bring products and opening stock in from Excel or CSV. We help with the first import." },
+        ],
+        steps: [
+          { title: "Import your products", text: "From Excel or CSV, with our team, sizes and colours included." },
+          { title: "Set up outlets and warehouses", text: "Opening stock goes where it really is." },
+          { title: "Move stock by scan", text: "Send, receive and count, and the history writes itself." },
+        ],
+      },
+      money: {
+        solves:
+          "Most owners learn their profit at the end of the month, if at all. Money shows it today: what came in, how it was paid, what went out, and what's left.",
+        features: [
+          { title: "Today's profit, live", text: "Today's sales, profit and margin on the Overview, on your phone, wherever you are." },
+          { title: "How the money came in", text: "Cash, card, bKash and what's still due, for every day and every outlet." },
+          { title: "Cash boxes, banks and wallets", text: "Every money account, and money moved between them. Owners' money too." },
+          { title: "Expenses with categories", text: "Record every expense in its category, so the profit is the real profit." },
+          { title: "Reports that answer", text: "Sales, returns and discounts, customer dues, profit and loss, and supplier dues, by day, product, category, payment, cashier and outlet." },
+          { title: "Export to Excel", text: "Every report exports to Excel, ready for your accountant." },
+        ],
+        steps: [
+          { title: "Set up your money accounts", text: "Cash boxes, bank accounts and wallets." },
+          { title: "Record as you go", text: "Sales come from the counter; add expenses and bills as they happen." },
+          { title: "Read the numbers", text: "Profit, dues and reports, any day, exported to Excel." },
+        ],
+      },
+      people: {
+        solves:
+          "Dues forgotten in a notebook and staff with too much access cost more than anyone notices. People keeps every customer's বাকি remembered and gives each person on your team only what they need.",
+        features: [
+          { title: "Dues (বাকি), remembered", text: "Every customer's dues, payments received and reminders, in their profile." },
+          { title: "Store credit", text: "Refunds can become store credit that the customer spends next time." },
+          { title: "Roles and permissions", text: "Owner, manager, cashier and online staff each see and do only what they should." },
+          { title: "PINs on registered counters", text: "Cashiers sign in with a PIN, only on PCs you have registered as counters. Auto-lock does the rest." },
+          { title: "Staff pay, done right", text: "Salaries, advances, piece pay and deductions." },
+          { title: "Who sold what, and an audit trail", text: "Sales by cashier, and a log of voids, discounts above the limit, price changes, refunds and user changes." },
+        ],
+        steps: [
+          { title: "Add your team", text: "Give each person a role and a PIN." },
+          { title: "Register your counters", text: "Cashiers can only sign in on the PCs you choose." },
+          { title: "Keep customers close", text: "Dues, reminders and store credit, in every customer's profile." },
+        ],
+      },
+      grow: {
+        solves:
+          "Your customers are online too. Grow connects the counter to the places they shop and scroll: Shopify today, with your own online store, messaging and social posting in early access.",
+        features: [] as { title: string; text: string }[],
+        steps: [
+          { title: "Connect Shopify", text: "Link your Shopify store to Aximest One." },
+          { title: "Import its products", text: "Your Shopify products come into Aximest One." },
+          { title: "Join early access for the rest", text: "Online Store, SMS & WhatsApp and Social Autopilot, shaped with you." },
+        ],
+      },
+      ai: {
+        solves:
+          "You shouldn't need a report to answer a simple question, or an agency to post every day. The AI modules are in early access: they answer from your own numbers and write your content.",
+        features: [] as { title: string; text: string }[],
+        steps: [
+          { title: "Join early access", text: "Tell us on WhatsApp which module you want." },
+          { title: "Try it with our team", text: "We set it up with your business and listen." },
+          { title: "Shape what ships", text: "Your feedback decides what it does next." },
+        ],
+      },
+    } as Record<string, { solves: string; features: { title: string; text: string }[]; steps: { title: string; text: string }[] }>,
+  },
+  industryPage: {
+    workflowsTitle: "How it works for you",
+    modulesTitle: "The modules you'll use",
+    earlyTitle: "Built with businesses like yours",
+    earlyText: "We're building Aximest One for {name} together with owners. Join early access, tell us how you sell, and shape what ships.",
+    todayTitle: "What already works for you today",
+    today: [
+      "Stock in every outlet and warehouse, with a history for every change",
+      "Quick checkout with cash, bKash, Nagad and card, and customer dues",
+      "Staff roles and PINs on registered counters",
+      "Profit, reports and Excel export, on your phone",
+    ],
+    todayExtra: {
+      restaurant: "Offers that apply themselves: percent off, bundles and free gifts",
+      grocery: "Sell by weight or length at the counter",
+      pharmacy: "Stock counts, write-offs and low-stock warnings",
+      beauty: "Bundles, buy X get Y and free gifts, applied automatically",
+      bakery: "Sell by weight at the counter",
+      wholesale: "Purchase orders with advances, and supplier statements",
+    } as Record<string, string>,
+    others: "Other industries",
+    workflows: {
+      fashion: [
+        { title: "Sizes and colours", text: "One product, every size and colour, each with its own stock and barcode." },
+        { title: "Exchanges at the counter", text: "Returns, exchanges and store credit, without a notebook." },
+        { title: "Labels with size and price", text: "Print barcode labels for a new delivery in one go." },
+        { title: "Seasons, archived", text: "Last season's products are archived, not deleted, with their history kept." },
+      ],
+      footwear: [
+        { title: "Every size of every pair", text: "Each size is its own variant, with its own stock and barcode." },
+        { title: "Scan to sell", text: "A USB barcode scanner and labels make the counter fast and accurate." },
+        { title: "Transfers between branches", text: "The size a customer wants is in another branch? Send it, and receive it by scan." },
+        { title: "Counts that match", text: "Stock counts and write-offs keep the numbers honest." },
+      ],
+      bags: [
+        { title: "Barcoded stock across outlets", text: "Every bag and accessory, by barcode, in every outlet." },
+        { title: "Bundles and gift offers", text: "Bundles, buy X get Y and free gifts apply themselves at checkout." },
+        { title: "Suppliers and purchase orders", text: "Purchase orders with advances, receiving with costs, and supplier statements." },
+      ],
+      gifts: [
+        { title: "Many small items, by barcode", text: "Hundreds of small products, each with a label, sold in seconds." },
+        { title: "Gift offers", text: "Buy X get Y and free gifts, applied automatically." },
+        { title: "Shopify products imported", text: "Already selling on Shopify? Bring those products in." },
+      ],
+    } as Record<string, { title: string; text: string }[]>,
+    modules: {
+      fashion: ["pos", "inventory", "labels", "promotions", "outlets", "crm"],
+      footwear: ["pos", "inventory", "labels", "outlets"],
+      bags: ["inventory", "outlets", "promotions", "purchasing"],
+      gifts: ["pos", "promotions", "labels", "shopify"],
+    } as Record<string, string[]>,
+  },
+  howPage: {
+    eyebrow: "How it works",
+    title: "From first call to every day, with our team.",
+    sub: "No software to install and no setup alone. We take you from a private demo to your first day of selling, then grow with you.",
+    stages: [
+      { title: "A private demo", text: "Talk to us on WhatsApp. We show you Aximest One with your kind of products, in English or Bangla.", points: ["Your products, not a sample", "Questions answered by people who set it up"] },
+      { title: "Setup, with our team", text: "We set it up with you, so day one starts with your real stock.", points: ["Products and opening stock from your Excel", "Your outlets and warehouses", "Your staff, roles and PINs", "Your counters, registered"] },
+      { title: "Day one", text: "Your cashiers sell at the counter. You watch the numbers live on your phone.", points: ["Scan, pay any way, print the receipt", "Close the shift with a cash count and a Z-report"] },
+      { title: "Growing", text: "Add outlets, move stock between them and switch on offers as you grow.", points: ["More outlets and warehouses", "Shopify products imported", "Early-access modules as you join them"] },
+    ],
+    needTitle: "What you need",
+    need: [
+      { title: "A Windows PC with Chrome", text: "The one you have. Nothing to install." },
+      { title: "A USB barcode scanner", text: "For a fast counter." },
+      { title: "An 80 mm receipt printer", text: "One with auto-cut is recommended." },
+      { title: "A label printer", text: "If you print barcode labels." },
+      { title: "Internet", text: "A phone hotspot works as a backup." },
+    ],
+  },
+  securityPage: {
+    eyebrow: "Security",
+    title: "Your business, under lock and key.",
+    sub: "Control over who does what, a record of every sensitive action, and your data kept separate and backed up.",
+    items: [
+      { title: "Roles and permissions", text: "Owner, manager, cashier and online staff each have their own permissions, and see only what they should." },
+      { title: "PINs on registered counters", text: "Cashiers sign in with a PIN, and only on PCs the owner has registered as counters." },
+      { title: "Auto-lock", text: "An unattended screen locks itself." },
+      { title: "Your data, kept separate", text: "Each business's data is kept apart from every other business's." },
+      { title: "Daily backups", text: "Cloud hosting in Mumbai, backed up every day." },
+      { title: "Manager approval", text: "Discounts above a cashier's limit need a manager's PIN." },
+    ],
+    auditTitle: "An audit trail of sensitive actions",
+    auditText: "Every one of these is logged, with who did it and when:",
+    audit: ["Voids", "Discounts above the limit", "Price changes", "Stock adjustments", "Refunds", "User changes"],
   },
   redirect: { text: "This page has moved.", link: "Go to Fashion & apparel" },
   notFound: {
