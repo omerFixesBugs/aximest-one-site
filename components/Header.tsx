@@ -152,16 +152,44 @@ export default function Header({ locale: l, page, here }: { locale: Locale; page
                   </ul>
                 </details>
               ))}
-              {links.map((x) => (
-                <a
-                  key={x.key}
-                  href={x.href}
-                  className="flex min-h-14 items-center border-b border-[var(--line)] text-[20px] font-medium"
-                  aria-current={cur(x.key)}
-                >
-                  {x.label}
-                </a>
-              ))}
+              <details className="acc border-b border-[var(--line)]">
+                <summary className="flex min-h-14 items-center justify-between text-[20px] font-medium">
+                  {c.nav.industries}
+                  <Plus size={18} strokeWidth={1.5} className="faq-icon" aria-hidden="true" />
+                </summary>
+                <ul className="pb-4">
+                  {site.industries
+                    .filter((x) => x.status === "live")
+                    .map((x) => (
+                      <li key={x.id}>
+                        <a
+                          href={to(l, "/industries/" + x.id)}
+                          className="flex min-h-12 items-center text-[16px]"
+                          aria-current={here === "/industries/" + x.id ? "page" : undefined}
+                        >
+                          {x.name[l]}
+                        </a>
+                      </li>
+                    ))}
+                  <li>
+                    <a href={path(l, "industries")} className="link-arrow min-h-12 text-[16px]" aria-current={page === "industries" && !here ? "page" : undefined}>
+                      {c.cta.seeIndustries}
+                    </a>
+                  </li>
+                </ul>
+              </details>
+              {links
+                .filter((x) => x.key !== "industries")
+                .map((x) => (
+                  <a
+                    key={x.key}
+                    href={x.href}
+                    className="flex min-h-14 items-center border-b border-[var(--line)] text-[20px] font-medium"
+                    aria-current={cur(x.key)}
+                  >
+                    {x.label}
+                  </a>
+                ))}
               <a href={signInUrl} className="flex min-h-14 items-center text-[17px] text-fg-2">
                 {c.nav.signIn}
               </a>
