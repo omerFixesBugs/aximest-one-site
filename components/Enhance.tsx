@@ -36,7 +36,8 @@ export default function Enhance() {
     if (matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine)").matches) {
       const start = () =>
         import("lenis").then(({ default: Lenis }) => {
-          lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.12 });
+          // prevent: an open dropdown list scrolls itself (Lenis would otherwise swallow the wheel).
+          lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.12, prevent: (node) => node.closest("select") !== null });
         });
       idle = typeof requestIdleCallback === "function" ? requestIdleCallback(start, { timeout: 2500 }) : window.setTimeout(start, 1500);
     }

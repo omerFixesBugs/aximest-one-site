@@ -7,7 +7,8 @@ type T = {
   outlets: string; outletOptions: string[]; email: string; choose: string; submit: string; note: string; message: string;
 };
 
-const field = "h-12 w-full rounded-[12px] border border-[var(--line-2)] bg-[var(--ink-0)] px-4 text-[16px] text-fg transition-colors hover:border-[var(--fg-3)] focus:border-accent focus:shadow-[0_0_0_4px_rgb(91_92_246/0.15)] focus:outline-none";
+// Shared look and states for every field: app/globals.css .field
+const field = "field";
 
 /**
  * "Start a demo". With `action` (site.demoUrl) the form posts to the app;

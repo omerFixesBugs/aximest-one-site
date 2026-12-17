@@ -271,6 +271,25 @@
   /* Inside the dropdown list the highlighted row is the focus indicator */
   option:focus-visible { outline: none; border-radius: 9px; background: var(--hover-bg); box-shadow: inset 2px 0 0 var(--accent); }
 
+  /* Form fields: one look for text inputs and dropdowns */
+  .field {
+    height: 48px; width: 100%; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line-2);
+    background-color: var(--ink-0); color: var(--fg); font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.3s var(--ease), background-color 0.2s;
+  }
+  select.field { padding-right: 40px; }
+  @supports (appearance: base-select) { select.field { padding-right: 14px; } }
+  .field:hover { border-color: var(--fg-3); }
+  .field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgb(91 92 246 / 0.15); }
+  /* A dropdown keeps the focus look while its list is open (own rule: unknown :open must not drop the others) */
+  select.field:open { border-color: var(--accent); box-shadow: 0 0 0 4px rgb(91 92 246 / 0.15); }
+  /* Wrong after the visitor touched it: red, never before */
+  .field:user-invalid { border-color: #e5484d; }
+  .field:user-invalid:focus { box-shadow: 0 0 0 4px rgb(229 72 77 / 0.18); }
+  /* Browser autofill keeps the site's colours instead of the yellow/blue fill */
+  .field:autofill { -webkit-text-fill-color: var(--fg); caret-color: var(--fg); box-shadow: inset 0 0 0 100px var(--ink-1); }
+  .field:autofill:focus { box-shadow: inset 0 0 0 100px var(--ink-1), 0 0 0 4px rgb(91 92 246 / 0.15); }
+
   /* Module directory filter (FilterChips sets data-filter) */
   .chip { height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line-2); font-size: 15px; color: var(--fg-2); transition: color 0.2s, background-color 0.2s, border-color 0.2s; }
   .chip:hover { color: var(--fg); }
