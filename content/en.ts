@@ -1,4 +1,6 @@
-// All English copy. Every claim here must come from BRIEF.md §2.
+// All English copy (v2). Module and industry names and one-liners live in site.config.ts.
+// Rules: early modules/industries are never presented as available today, and the only
+// wording for them is "Early access". No invented numbers, testimonials, logos or ratings.
 // bn.ts must have exactly the same shape (enforced by the Content type).
 
 export type Testimonial = { quote: string; name: string; shop: string; permission: boolean };
@@ -6,23 +8,27 @@ export type Testimonial = { quote: string; name: string; shop: string; permissio
 const en = {
   meta: {
     home: {
-      title: "Aximest One: POS and back office for Bangladeshi shops",
+      title: "Aximest One: run your entire business from one place",
       description:
-        "Sell at the counter, keep stock across outlets, track dues and see today's profit on your phone. Made in Bangladesh, in Bangla and English.",
+        "Sales, stock, accounts, customers and staff across every branch, on one platform. Know your profit live, from anywhere.",
+    },
+    platform: {
+      title: "The platform | Aximest One",
+      description: "Point of sale, inventory, multi-outlet, accounts, CRM, staff and more, in one login.",
+    },
+    industries: {
+      title: "Industries | Aximest One",
+      description: "Aximest One for fashion, footwear, bags and gift businesses, with early access for more industries.",
     },
     pricing: {
       title: "Pricing | Aximest One",
-      description: "Aximest One plans for Bangladeshi shops. Ask us for the price for your shop.",
-    },
-    clothing: {
-      title: "Built for clothing shops | Aximest One",
-      description:
-        "Sizes and colours, barcode labels, exchanges at the counter and stock across outlets: Aximest One for clothing and fashion shops.",
+      description: "Aximest One plans. Ask us for the price for your business.",
     },
     contact: {
       title: "Contact | Aximest One",
       description: "Talk to the Aximest One team on WhatsApp, by phone or by email.",
     },
+    clothing: { title: "Fashion & apparel | Aximest One", description: "This page has moved to Industries." },
     notFound: { title: "Page not found | Aximest One", description: "This page does not exist." },
   },
   a11y: {
@@ -32,159 +38,222 @@ const en = {
     switchTo: "বাংলায় দেখুন",
     mockupNote: "Illustration with sample data.",
   },
-  nav: {
-    features: "Features",
-    shops: "Shops",
-    clothing: "Clothing shops",
-    pricing: "Pricing",
-    faq: "FAQ",
-    signIn: "Sign in",
-  },
+  nav: { platform: "Platform", industries: "Industries", pricing: "Pricing", contact: "Contact", signIn: "Sign in" },
+  groups: {
+    sell: { name: "Sell", line: "Checkout, offers and labels" },
+    stock: { name: "Stock", line: "Inventory, outlets and suppliers" },
+    money: { name: "Money", line: "Accounts, profit and reports" },
+    people: { name: "People", line: "Customers and staff" },
+    grow: { name: "Grow", line: "Online selling and marketing" },
+    ai: { name: "AI", line: "Answers and content, by AI" },
+  } as Record<string, { name: string; line: string }>,
   cta: {
     demo: "Book a free demo",
     trial: "Start free trial",
-    seeFeatures: "See features",
-    earlyAccess: "Get early access",
-    talk: "Talk to us",
+    explore: "Explore the platform",
+    joinEarly: "Join early access",
+    seePlatform: "See the whole platform",
+    seeIndustries: "See all industries",
+    compare: "Compare plans",
+    learnMore: "Learn more",
   },
-  badge: { soon: "Coming soon", ready: "Ready" },
+  tag: { early: "Early access", ready: "Ready" },
+  earlyMessage: "Hi, I'd like to join early access for {name} on Aximest One.",
+  industryMessage: "Hi, my business type is {name}. I'd like early access to Aximest One.",
 
   hero: {
-    title: "Your whole shop. One screen.",
-    sub: "Aximest One is the point of sale and back office made in Bangladesh for Bangladeshi shops. Sell at the counter, keep every item in stock across your outlets, and see today's profit from your phone.",
+    announcement: "Early access: Social Autopilot, posts that write themselves",
+    titleA: "Run your ",
+    titleGrad: "entire business",
+    titleB: " from one place.",
+    sub: "Sales, stock, accounts, customers and staff, every branch, one beautiful platform. Know your profit live, from anywhere.",
+    small: ["Setup with our team", "English & বাংলা", "Phone, tablet or PC"],
+    floats: {
+      sale: "Sale complete",
+      low: "3 left · reorder?",
+      due: "Due received",
+      ai: "AI: today's best seller is the Cotton Panjabi.",
+    },
     mockAlt:
-      "The Aximest One register with a sale of three clothing items totalling ৳7,420, and the owner's Overview on a phone showing today's sales.",
+      "The Aximest One Overview in a browser: today's sales of ৳84,250, a weekly sales chart, sales by outlet and low-stock items.",
   },
-  facts: ["Made in Bangladesh", "Bangla & English", "Cash · bKash · Nagad · Card", "Runs on your PC's browser"],
-  problem: {
-    title: "Khata, calculator and guesswork?",
-    cards: [
-      { title: "Stock you can't trust", text: "The register says one thing, the shelf says another." },
-      { title: "Dues you forget", text: "Who owes what is in a notebook, or in nobody's head." },
-      { title: "Profit at month end", text: "You only find out how the month went when it's over." },
+  stats: {
+    label: "Aximest One in numbers",
+    modules: "modules",
+    modulesNote: "including {n} in early access",
+    login: "login",
+    languages: "languages",
+    installs: "installs",
+  },
+  apps: {
+    eyebrow: "The platform",
+    title: "One platform. Every part of your business.",
+    sub: "Pick up what you need today. Everything works together, with one login.",
+  },
+  chaos: {
+    eyebrow: "Replace the chaos",
+    title: "Six tools, one platform.",
+    sub: "Stop copying numbers between notebooks, spreadsheets and chats. Everything lands in one place, and adds up.",
+    chips: ["Khata", "Excel sheets", "A separate POS", "Facebook page", "WhatsApp groups", "Accountant's notebook"],
+    card: "Every sale, item, taka and customer, in one login.",
+  },
+  tabs: {
+    eyebrow: "How it works",
+    title: "Everything your business does, in one flow.",
+    items: {
+      sell: {
+        label: "Sell",
+        title: "A checkout your team learns fast.",
+        points: [
+          "Scan, pick the size, take cash, bKash, Nagad or card, and split a payment",
+          "Hold and recall sales, returns, exchanges and store credit",
+          "Offers apply themselves; discounts above the limit need a manager's PIN",
+        ],
+      },
+      stock: {
+        label: "Stock",
+        title: "Know what you have, everywhere.",
+        points: [
+          "Every size and colour, in every outlet and warehouse",
+          "Transfers between branches: send, then receive by scan",
+          "Counts, write-offs and a history for every change",
+        ],
+      },
+      money: {
+        label: "Money",
+        title: "Profit you can see today, not at month end.",
+        points: [
+          "Cash boxes, banks and wallets, and money moved between them",
+          "Expenses, supplier bills and profit & loss",
+          "Reports for sales, dues and stock, exported to Excel",
+        ],
+      },
+      customers: {
+        label: "Customers",
+        title: "Every customer, every due, remembered.",
+        points: [
+          "Customer profiles with dues (বাকি), payments and store credit",
+          "Reminders for what's owed, so nothing slips",
+          "Roles and PINs for your staff, with salaries and advances",
+        ],
+      },
+      grow: {
+        label: "Grow",
+        title: "Sell beyond the counter.",
+        points: [
+          "Bring your Shopify products in today",
+          "Online Store, synced with your stock",
+          "SMS & WhatsApp receipts, reminders and campaigns",
+        ],
+        pointModules: ["shopify", "store", "messaging"],
+      },
+      ai: {
+        label: "AI",
+        title: "Ask your business a question.",
+        points: [
+          "AI Business Assistant answers from your own numbers",
+          "Ask in English or Bangla",
+          "AI Content Studio writes captions and product descriptions",
+        ],
+        pointModules: ["assistant", "assistant", "studio"],
+      },
+    } as Record<string, { label: string; title: string; points: string[]; pointModules?: string[] }>,
+  },
+  bento: {
+    eyebrow: "Built for the real day",
+    title: "The details that save your day.",
+    tiles: {
+      profit: { title: "Your live profit, on your phone", text: "Today's sales, profit and dues, from anywhere." },
+      sizes: { title: "Every size and colour", text: "One product, every variant, with its own stock." },
+      transfers: { title: "Transfers between branches", text: "Send from one outlet, receive by scan at the other." },
+      dues: { title: "Dues you never forget", text: "Every customer's বাকি, with reminders in the app.", early: "Automatic SMS & WhatsApp reminders" },
+      staff: { title: "Staff under control", text: "Roles, cashier PINs and an audit trail of sensitive actions." },
+      offers: { title: "Offers that apply themselves", text: "Percent off, buy X get Y, bundles and gifts." },
+      excel: { title: "Excel import, with our help", text: "Bring products and opening stock in from Excel or CSV." },
+      labels: { title: "Barcode labels", text: "Print a label with size and price for every item." },
+    },
+  },
+  ai: {
+    eyebrow: "AI, inside",
+    titleA: "Your business, with an ",
+    titleGrad: "AI team",
+    titleB: " inside.",
+    sub: "These modules are in early access. Join now and shape them with us.",
+  },
+  industries: {
+    eyebrow: "Industries",
+    title: "Built for how you sell.",
+    sub: "Ready today for retail that sells barcoded items in sizes and colours. More industries in early access.",
+  },
+  trust: {
+    eyebrow: "Trust & security",
+    title: "Your business, under lock and key.",
+    items: [
+      { title: "Roles and permissions", text: "Owner, manager, cashier and online staff each see only what they should." },
+      { title: "Counter-only PINs", text: "Cashiers sign in with a PIN, only on the counters you register." },
+      { title: "Audit trail", text: "Voids, discounts, price changes, stock edits and refunds are logged." },
+      { title: "Your data, kept separate", text: "Each business's data is kept apart from every other." },
+      { title: "Daily backups", text: "Your data is backed up every day." },
+      { title: "Open it anywhere", text: "It runs in the cloud: check your business from wherever you are." },
     ],
-  },
-  features: {
-    title: "Everything the shop runs on",
-    sub: "From the counter to the owner's phone, in one system.",
-    tiles: [
-      {
-        title: "Fast counter sales",
-        text: "Scan, pick the size, take cash, bKash, Nagad or card, and print the receipt. Built so a new cashier learns it fast.",
-        chip: "Charge ↗",
-      },
-      {
-        title: "Stock across outlets",
-        text: "Every shop and warehouse, every size and colour. Transfers by scan, counts and a history for every change.",
-        chip: "Dhanmondi → Mirpur",
-      },
-      {
-        title: "Dues and suppliers",
-        text: "Customer বাকি, payments, reminders and store credit. Supplier bills, payments and statements.",
-        chip: "Due ৳1,200",
-      },
-      {
-        title: "Owner's Overview",
-        text: "Today's sales, profit, dues and what's running low, on your phone.",
-        chip: "Today",
-      },
-      {
-        title: "Labels, offers and Excel import",
-        text: "Bring products in from Excel, print barcode labels, run buy-X-get-Y and bundle offers.",
-        chip: "Buy 2 get 1",
-      },
-      {
-        title: "Your staff, under control",
-        text: "Owner, manager and cashier roles. Cashier PINs only on your counter PCs. Discounts above the limit need a manager. Sensitive actions are logged.",
-        chip: "Manager PIN",
-      },
-    ],
-  },
-  clothing: {
-    title: "Built for clothing shops",
-    sub: "Sizes, colours, barcodes and exchanges: the everyday work of a clothing shop, made simple.",
-    points: [
-      "Sizes and colours for every product",
-      "Exchanges at the counter",
-      "Seasonal products archived, not deleted",
-      "Labels with size and price",
-      "Shopify import",
-    ],
-    link: "More for clothing shops",
-    mockAlt: "A stock table for one shirt: sizes S to XXL in blue, white and black, with one size sold out.",
-  },
-  shops: {
-    title: "One system for every kind of shop",
-    sub: "Ready today for shops that sell barcoded items in sizes and colours. More shop types are on the way.",
-    desc: {
-      clothing: "Clothing, fashion and panjabi shops.",
-      footwear: "Shoe shops, every size of every pair.",
-      accessories: "Bags, belts, watches and accessories.",
-      gifts: "Gift, home and lifestyle shops.",
-      restaurant: "Restaurants, cafés and takeaway counters.",
-      grocery: "From the corner shop to the superstore.",
-      pharmacy: "Pharmacies and medicine shops.",
-      cosmetics: "Cosmetics, skincare and beauty shops.",
-      bakery: "Bakeries, sweet shops and confectioners.",
-      wholesale: "Wholesalers and distributors.",
-    } as Record<string, string>,
-    other: { title: "Don't see your shop?", text: "Talk to us" },
-    earlyMessage: "Hi, my shop type is {shop}. I'd like early access to Aximest One.",
-  },
-  coming: {
-    title: "Coming soon to Aximest One",
-    line: "Every shop on Aximest One gets these as they arrive. No new software to buy.",
-  },
-  testimonials: {
-    title: "From shops using Aximest One",
-    // Add real quotes only, with the shop's permission (permission: true).
-    items: [] as Testimonial[],
   },
   start: {
-    title: "How you start",
+    eyebrow: "Getting started",
+    title: "Up and running, with our team.",
     steps: [
-      "Talk to us on WhatsApp",
-      "We set up your shop with you: products from your Excel, your outlets, your staff",
-      "Start selling",
+      { title: "Book a demo", text: "Talk to us on WhatsApp. We show you Aximest One with your kind of products." },
+      { title: "We set it up with you", text: "Products from your Excel, your outlets and your staff." },
+      { title: "Start selling", text: "Your team sells; you watch the numbers live." },
     ],
     stepsSignup: [
-      "Sign up",
-      "Set up your shop with the setup wizard",
-      "Start selling",
+      { title: "Sign up", text: "Create your business account." },
+      { title: "Set up with the wizard", text: "Products, outlets and staff, step by step." },
+      { title: "Start selling", text: "Your team sells; you watch the numbers live." },
     ],
+    photoAlt: "A shop owner setting up products on a laptop.",
+  },
+  testimonials: {
+    title: "From businesses using Aximest One",
+    // Add real quotes only, with the business's permission (permission: true).
+    items: [] as Testimonial[],
   },
   pricing: {
-    title: "Simple plans",
+    eyebrow: "Pricing",
+    title: "Plans that grow with you.",
     sub: "Prices are in taka, per month.",
     ask: "Ask us",
-    askNote: "Prices are being finalised. Ask us for the price for your shop.",
+    askNote: "Prices are being finalised. Ask us for the price for your business.",
     per: { month: "/month" } as Record<string, string>,
     trial: "{n}-day free trial",
-    bigger: { title: "Bigger brand?", text: "Many outlets or special needs? Talk to us." },
-    seeAll: "See pricing",
+    bigger: { title: "Many branches or a brand?", text: "Talk to us about a plan for you." },
   },
   pricingPage: {
-    title: "Pricing",
-    sub: "Plans for every stage of your shop.",
+    titleA: "Simple plans for ",
+    titleGrad: "growing businesses",
+    titleB: ".",
+    sub: "Setup is done with our team.",
+    tableTitle: "Compare plans",
+    included: "Included",
+    notIncluded: "Not included",
+    modulesTitle: "Everything on the platform",
+    modulesNote: "Which modules come with each plan is being finalised. Ask us and we'll put together the right plan for you.",
     faqTitle: "Billing questions",
     faq: {
       priceQ: "How much does it cost?",
-      priceAskA: "Ask us on WhatsApp and we'll tell you the price for your shop.",
+      priceAskA: "Ask us on WhatsApp and we'll tell you the price for your business.",
       priceSetA: "See the plans above. Prices are per month, in taka.",
       trialQ: "Is there a free trial?",
       trialSetA: "Yes. You get a {n}-day free trial.",
-      trialSoonA: "Self signup with a free trial is coming soon. Until then, book a free demo and we'll show you Aximest One with your own products.",
-      onlineQ: "Can I pay the subscription online?",
-      onlineSoonA: "Not yet. Online payment of the subscription is coming soon.",
-      onlineReadyA: "Yes, you can pay the subscription online.",
+      trialEarlyA: "Self signup with a free trial is in early access. Today, book a free demo and we'll show you Aximest One with your own products.",
     },
   },
   faq: {
-    title: "Questions shop owners ask",
+    eyebrow: "FAQ",
+    title: "Questions owners ask.",
     items: [
       {
-        q: "Does it work without internet?",
-        a: "It needs internet today; a phone hotspot works as a backup. Offline selling is coming soon.",
+        q: "Does it work offline?",
+        a: "Offline Mode is in early access; today it runs online, and a phone hotspot works as a backup.",
       },
       {
         q: "What hardware do I need?",
@@ -194,10 +263,10 @@ const en = {
         q: "Can I use it on my phone?",
         a: "Yes. Owners and managers use the back office on a phone. The counter runs on a PC.",
       },
-      { q: "Is it in Bangla?", a: "Yes. Every user can choose Bangla or English." },
+      { q: "Which languages does it speak?", a: "English and Bangla. Every user can choose." },
       {
         q: "Is my data safe?",
-        a: "Each shop's data is kept separate, on cloud servers in Mumbai, with daily backups. Cashiers can only sign in on PCs you register.",
+        a: "Each business's data is kept separate, on cloud servers in Mumbai, with daily backups. Cashiers can only sign in on PCs you register.",
       },
       {
         q: "Can I bring my products from Excel?",
@@ -207,20 +276,29 @@ const en = {
         q: "Do you take bKash payments for me?",
         a: "You take the payment as usual. Aximest One records bKash, Nagad and card payments with their TrxID or card digits, so the day's money adds up.",
       },
+      {
+        q: "Can I use it outside Bangladesh?",
+        a: "Talk to us: we're onboarding businesses abroad with our team.",
+      },
     ],
-    shopsQ: "Which shops is it for?",
-    shopsReady: "Ready today for {list}.",
-    shopsSoon: "{list}: coming soon. Ask us for early access.",
+    industriesQ: "Which businesses is it for?",
+    industriesLive: "Ready today for {list}.",
+    industriesEarly: "In early access: {list}. Join early access and we'll be in touch.",
   },
   final: {
-    title: "See it with your own products.",
+    title: "Ready to run everything from one place?",
     whatsapp: "WhatsApp",
   },
   footer: {
-    line: "Point of sale and back office for Bangladeshi shops.",
-    pages: "Pages",
+    line: "The all-in-one business platform.",
+    platform: "Platform",
+    industries: "Industries",
+    company: "Company",
     contact: "Contact",
     home: "Home",
+    updatesTitle: "Get product updates",
+    updatesText: "New modules and early access news, on WhatsApp.",
+    updatesMessage: "Hi, please send me Aximest One product updates.",
     terms: "Terms",
     privacy: "Privacy",
     copyright: "© Aximest",
@@ -235,43 +313,30 @@ const en = {
     map: "Open in Google Maps",
     facebook: "Facebook",
   },
-  clothingPage: {
-    title: "Built for clothing shops",
-    sub: "Clothing and fashion shops were Aximest One's first market. Here is what it does for them, day to day.",
-    sections: [
-      {
-        title: "Every size and colour, one product",
-        points: [
-          "Products with sizes and colours, in two-level categories, with photos",
-          "Pick a size or colour in one tap at the counter",
-          "Barcode labels with size and price",
-          "Import products and opening stock from Excel or CSV",
-          "Connect a Shopify store and import its products",
-        ],
-      },
-      {
-        title: "Counter days, sale days, Eid days",
-        points: [
-          "Scan to sell, hold and recall sales",
-          "Exchanges at the counter, refunds and store credit",
-          "Automatic offers: percent off, buy X get Y, bundles, free gift",
-          "A manager PIN for discounts above the cashier's limit",
-          "Cash, bKash, Nagad and card, and split payments",
-        ],
-      },
-      {
-        title: "Stock across your outlets",
-        points: [
-          "Stock per outlet and warehouse, with a history for every change",
-          "Transfers between outlets: send, receive by scan, request and distribute",
-          "Stock counts, adjustments and write-offs",
-          "Seasonal products archived, not deleted",
-          "Low-stock warnings",
-        ],
-      },
-    ],
-    transferAlt: "A transfer card: 24 items in transit from Dhanmondi to Mirpur.",
+  platformPage: {
+    eyebrow: "The platform",
+    titleA: "Every module your business needs, ",
+    titleGrad: "one login",
+    titleB: ".",
+    sub: "Start with what you need. Add the rest as you grow. It all shares the same products, customers and numbers.",
+    cashierAlt: "A salesman at a shop counter.",
+    warehouseAlt: "Workers in a warehouse aisle.",
   },
+  industriesPage: {
+    eyebrow: "Industries",
+    titleA: "Built for ",
+    titleGrad: "how you sell",
+    titleB: ".",
+    sub: "Ready today for fashion, footwear, bags and gifts. More industries are in early access.",
+    livePoints: {
+      fashion: ["Sizes and colours for every product", "Exchanges at the counter", "Seasonal products archived, not deleted", "Labels with size and price"],
+      footwear: ["Every size of every pair", "Barcode labels and scanning", "Transfers between branches"],
+      bags: ["Barcoded stock across outlets", "Bundles and gift offers", "Supplier bills and purchase orders"],
+      gifts: ["Many small items, by barcode", "Buy X get Y and gift offers", "Shopify products imported"],
+    } as Record<string, string[]>,
+    earlyText: "Join early access and tell us how your business sells.",
+  },
+  redirect: { text: "This page has moved.", link: "Go to Fashion & apparel" },
   notFound: {
     title: "This page doesn't exist.",
     text: "The link may be old, or the address mistyped.",
@@ -279,6 +344,24 @@ const en = {
   },
   mock: {
     shop: "Sample Fashion",
+    url: "app.aximestone.com",
+    nav: ["Overview", "Sell", "Stock", "Money", "People"],
+    dash: {
+      title: "Overview",
+      todaySales: "Today's sales",
+      profit: "Profit",
+      dues: "Dues",
+      orders: "Orders",
+      chart: "Sales this week",
+      days: ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"],
+      outlets: "By outlet",
+      outletNames: ["Dhanmondi", "Mirpur", "Uttara"],
+      low: "Running low",
+      lowItems: [
+        { name: "Cotton shirt · M", left: "3 left" },
+        { name: "Denim jeans · 32", left: "2 left" },
+      ],
+    },
     register: {
       search: "Scan or search",
       products: [
@@ -304,18 +387,45 @@ const en = {
       target: "70% of ৳1,20,000",
       pills: ["3 left", "Due ৳1,200"],
     },
-    matrix: {
-      product: "Cotton shirt",
-      size: "Size",
-      colours: ["Blue", "White", "Black"],
-      soldOut: "Sold out",
+    customers: {
+      title: "Customers",
+      due: "Due",
+      list: [
+        { name: "Rahim Traders", due: 12000 },
+        { name: "Nusrat J.", due: 3400 },
+        { name: "Karim & Sons", due: 1200 },
+      ],
+      remind: "Remind",
     },
-    transfer: {
-      title: "Transfer",
-      route: "Dhanmondi → Mirpur",
-      items: "24 items",
-      status: "In transit",
+    matrix: { product: "Cotton shirt", size: "Size", colours: ["Blue", "White", "Black"], soldOut: "Sold out" },
+    transfer: { title: "Transfer", route: "Dhanmondi → Mirpur", items: "24 items", status: "In transit" },
+    chat: {
+      title: "AI Business Assistant",
+      q: "How much profit did Dhanmondi make this week?",
+      a: "Dhanmondi made ৳1,48,200 profit this week, ৳16,300 more than last week. Panjabis sold best.",
+      placeholder: "Ask anything…",
     },
+    social: {
+      page: "Sample Fashion",
+      time: "Scheduled · Fri 7:00 PM",
+      caption: "New Eid panjabi collection ✨ Sizes M to XXL, in store and online.",
+      actions: ["Like", "Comment", "Share"],
+      by: "Written by AI",
+    },
+    studio: {
+      title: "AI Content Studio",
+      trends: ["Rainy day", "Weekend sale", "Eid"],
+      caption: "Rain outside, colour inside: new cotton kurtis are in. 🌧️",
+      button: "Generate",
+    },
+    store: {
+      product: "Cotton Panjabi",
+      price: 3250,
+      sizes: ["M", "L", "XL"],
+      stock: "14 in stock · synced",
+      add: "Add to cart",
+    },
+    chaosCard: "Aximest One",
   },
 };
 
