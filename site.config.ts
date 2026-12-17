@@ -96,6 +96,16 @@ export const site = {
       line: { en: "Barcoded stock, offers and bundles across your outlets.", bn: "বারকোডে স্টক, অফার আর বান্ডেল — সব আউটলেটে।" } },
     { id: "gifts",       status: "live",  photo: "gifts",     name: { en: "Gifts & lifestyle",        bn: "গিফট ও লাইফস্টাইল" },
       line: { en: "Many small items, gift offers and quick checkout.", bn: "অনেক ছোট পণ্য, গিফট অফার আর ঝটপট বিক্রি।" } },
+    { id: "electronics", status: "live",  photo: "electronics", name: { en: "Electronics & mobile",  bn: "ইলেকট্রনিক্স ও মোবাইল" },
+      line: { en: "Every model by storage, RAM and colour, in stock in every outlet.", bn: "প্রতিটি মডেল স্টোরেজ, RAM আর কালার ধরে — প্রতিটি আউটলেটের স্টকে।" },
+      // Shown on this industry's page only, with a "Join early access" link.
+      planned: [
+        { id: "serials", group: "stock", status: "early", icon: "Smartphone",
+          name: { en: "IMEI & serial tracking, and warranty", bn: "IMEI ও সিরিয়াল ট্র্যাকিং, আর ওয়ারেন্টি" },
+          line: { en: "Every handset by its IMEI or serial number, with its warranty kept on record.", bn: "প্রতিটি হ্যান্ডসেট তার IMEI বা সিরিয়াল নম্বরে, ওয়ারেন্টিসহ রেকর্ডে।" } },
+      ] },
+    { id: "sports",      status: "live",  photo: "sports",    name: { en: "Sports",                   bn: "স্পোর্টস" },
+      line: { en: "Jerseys by size, boots by size and colour, and all your gear.", bn: "সাইজ ধরে জার্সি, সাইজ আর কালার ধরে বুট, আর সব গিয়ার।" } },
     { id: "restaurant",  status: "early", photo: "cafe",      name: { en: "Restaurants & cafés",      bn: "রেস্টুরেন্ট ও ক্যাফে" },
       line: { en: "For dine-in, takeaway and café counters.", bn: "ডাইন-ইন, টেকঅ্যাওয়ে আর ক্যাফে কাউন্টারের জন্য।" } },
     { id: "grocery",     status: "early", photo: "grocery",   name: { en: "Grocery & supershops",     bn: "মুদি ও সুপারশপ" },
@@ -115,4 +125,4 @@ export type Status = "live" | "early";
 export type Group = "sell" | "stock" | "money" | "people" | "grow" | "ai";
 type L = { en: string; bn: string };
 export type Module = { id: string; group: Group; status: Status; icon: string; name: L; line: L };
-export type Industry = { id: string; status: Status; photo: string; name: L; line: L };
+export type Industry = { id: string; status: Status; photo: string; name: L; line: L; planned?: Module[] };

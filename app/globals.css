@@ -385,12 +385,12 @@
   }
   /* Tool positions: scattered left (desktop) or top (phone); the card right or bottom */
   .chaos-stage { --tx: 50; --ty: 80; }
-  .chaos-tool:nth-child(1) { --x: 28; --y: 8; --r: -6deg; --d: 0s; }
+  .chaos-tool:nth-child(1) { --x: 28; --y: 6; --r: -6deg; --d: 0s; }
   .chaos-tool:nth-child(2) { --x: 72; --y: 14; --r: 5deg; --d: -2s; }
-  .chaos-tool:nth-child(3) { --x: 24; --y: 28; --r: 4deg; --d: -4s; }
-  .chaos-tool:nth-child(4) { --x: 70; --y: 34; --r: -5deg; --d: -1s; }
-  .chaos-tool:nth-child(5) { --x: 30; --y: 49; --r: -3deg; --d: -3s; }
-  .chaos-tool:nth-child(6) { --x: 72; --y: 54; --r: 6deg; --d: -5s; }
+  .chaos-tool:nth-child(3) { --x: 24; --y: 24; --r: 4deg; --d: -4s; }
+  .chaos-tool:nth-child(4) { --x: 70; --y: 33; --r: -5deg; --d: -1s; }
+  .chaos-tool:nth-child(5) { --x: 30; --y: 43; --r: -3deg; --d: -3s; }
+  .chaos-tool:nth-child(6) { --x: 72; --y: 52; --r: 6deg; --d: -5s; }
   @media (min-width: 768px) {
     .chaos-stage { --tx: 74; --ty: 50; }
     .chaos-tool:nth-child(1) { --x: 12; --y: 16; }

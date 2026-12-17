@@ -21,3 +21,5 @@ Photographer names come from Pexels search listings; where a name wasn't shown, 
 | `cosmetics` | Beauty products on shelves | Polina Tankilevitch | https://www.pexels.com/photo/beauty-products-on-shelves-3735630/ |
 | `sweets` | Sweet shop, Kaikaluru | Mohan Nannapaneni | https://www.pexels.com/photo/indian-sweet-shop-in-kaikaluru-andhra-pradesh-30251968/ |
 | `wholesale` | Warehouse shelves | (see page) | https://www.pexels.com/photo/shelves-on-a-warehouse-4483608/ |
+| `electronics` | Smartphone on a display stand in a store | (see page) | https://www.pexels.com/photo/modern-smartphone-display-in-retail-store-41075746/ |
+| `sports` | Sports jerseys hanging on display | (see page) | https://www.pexels.com/photo/colorful-sports-jerseys-hanging-on-display-40489930/ |

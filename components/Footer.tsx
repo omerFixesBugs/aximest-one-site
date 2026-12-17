@@ -39,7 +39,7 @@ export default function Footer({ locale: l, pid }: { locale: Locale; pid: string
           <Ctas l={l} pid={pid} alt={{ label: c.footer.updatesTitle, href: waLink(c.footer.updatesMessage) }} keepAlt />
         </div>
 
-        <div className="grid gap-x-8 gap-y-12 pt-16 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[repeat(6,1fr)_1.1fr_1.2fr]">
+        <div className="grid gap-x-8 gap-y-12 pt-16 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[repeat(7,1fr)_1.1fr_1.2fr]">
           {groups.map((g) =>
             col(
               c.groups[g].name,
@@ -47,6 +47,10 @@ export default function Footer({ locale: l, pid }: { locale: Locale; pid: string
               g,
             ),
           )}
+          {col(c.nav.industries, [
+            ...site.industries.filter((x) => x.status === "live").map((x) => ({ label: x.name[l], href: to(l, "/industries/" + x.id) })),
+            { label: c.cta.seeIndustries, href: path(l, "industries") },
+          ])}
           {col(c.footer.company, [
             { label: c.nav.platform, href: path(l, "platform") },
             { label: c.nav.industries, href: path(l, "industries") },

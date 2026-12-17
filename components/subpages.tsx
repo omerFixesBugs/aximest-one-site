@@ -303,10 +303,10 @@ export function IndustriesPage({ locale: l }: { locale: Locale }) {
         }
       />
       <section className="wrap pb-[clamp(64px,8vw,120px)]" aria-label={p.eyebrow}>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {site.industries.map((x, i) => (
-            <Reveal as="li" i={i % 5} key={x.id}>
-              <IndustryCard l={l} x={x} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 92vw" />
+            <Reveal as="li" i={i % 4} key={x.id}>
+              <IndustryCard l={l} x={x} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" />
             </Reveal>
           ))}
         </ul>
@@ -327,6 +327,7 @@ export function IndustryPage({ locale: l, id }: { locale: Locale; id: string }) 
     .filter((i) => i.id !== id && i.status === "live")
     .concat(site.industries.filter((i) => i.id !== id && i.status === "early"))
     .slice(0, 4);
+  const cards = isEarly ? [] : [...p.modules[id].map(mod), ...(x.planned ?? [])];
   const today = isEarly ? [...p.today, ...(p.todayExtra[id] ? [p.todayExtra[id]] : [])] : [];
 
   return (
@@ -393,9 +394,9 @@ export function IndustryPage({ locale: l, id }: { locale: Locale; id: string }) 
               <h2 id="imods-title" className="h-section mb-12">
                 {p.modulesTitle}
               </h2>
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {p.modules[id].map((m, i) => (
-                  <ModuleCard key={m} l={l} m={mod(m)} i={i} />
+              <ul className={`grid gap-4 sm:grid-cols-2 ${cards.length % 4 === 0 && cards.length % 3 !== 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+                {cards.map((m, i) => (
+                  <ModuleCard key={m.id} l={l} m={m} i={i} />
                 ))}
               </ul>
               <LinkArrow href={path(l, "platform")} className="mt-8">

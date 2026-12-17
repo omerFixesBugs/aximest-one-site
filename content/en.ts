@@ -18,7 +18,7 @@ const en = {
     },
     industries: {
       title: "Industries | Aximest One",
-      description: "Aximest One for fashion, footwear, bags and gift businesses, with early access for more industries.",
+      description: "Aximest One for fashion, footwear, bags, gifts, electronics & mobile and sports businesses, with early access for more industries.",
     },
     pricing: {
       title: "Pricing | Aximest One",
@@ -330,7 +330,7 @@ const en = {
     titleA: "Built for ",
     titleGrad: "how you sell",
     titleB: ".",
-    sub: "Ready today for fashion, footwear, bags and gifts. More industries are in early access.",
+    sub: "Ready today for fashion, footwear, bags, gifts, electronics & mobile and sports. More industries are in early access.",
     livePoints: {
       fashion: ["Sizes and colours for every product", "Exchanges at the counter", "Seasonal products archived, not deleted", "Labels with size and price"],
       footwear: ["Every size of every pair", "Barcode labels and scanning", "Transfers between branches"],
@@ -485,12 +485,26 @@ const en = {
         { title: "Gift offers", text: "Buy X get Y and free gifts, applied automatically." },
         { title: "Shopify products imported", text: "Already selling on Shopify? Bring those products in." },
       ],
+      electronics: [
+        { title: "Storage, RAM and colour", text: "One model, every variant: 128GB · 8GB · Black is its own item, with its own stock and barcode." },
+        { title: "Every outlet, with transfers", text: "See stock in every outlet. The variant a customer wants is elsewhere? Send it, and receive it by scan." },
+        { title: "Buying from suppliers", text: "Purchase orders, receiving with costs, supplier bills and statements." },
+        { title: "Dues, offers and reports", text: "Customer dues and reminders, offers that apply themselves, and reports on what sells." },
+      ],
+      sports: [
+        { title: "Jerseys by size", text: "Every jersey in every size, each with its own stock and barcode." },
+        { title: "Boots by size and colour", text: "Each size and colour of a boot is its own variant, so you know exactly what's on the shelf." },
+        { title: "Gear, by barcode", text: "Balls, bats, rackets and accessories, labelled and sold in seconds." },
+        { title: "Every outlet, every number", text: "Stock in every outlet with transfers, suppliers, customer dues, offers and reports." },
+      ],
     } as Record<string, { title: string; text: string }[]>,
     modules: {
       fashion: ["pos", "inventory", "labels", "promotions", "outlets", "crm"],
       footwear: ["pos", "inventory", "labels", "outlets"],
       bags: ["inventory", "outlets", "promotions", "purchasing"],
       gifts: ["pos", "promotions", "labels", "shopify"],
+      electronics: ["inventory", "labels", "outlets", "purchasing", "crm", "promotions", "analytics"],
+      sports: ["pos", "inventory", "labels", "outlets", "purchasing", "crm", "promotions", "analytics"],
     } as Record<string, string[]>,
   },
   howPage: {

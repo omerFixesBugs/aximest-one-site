@@ -21,7 +21,10 @@ export default function Header({ locale: l, page, here }: { locale: Locale; page
 
   return (
     <header className="site-header">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-10 focus:rounded-[10px] focus:bg-[var(--fg)] focus:px-4 focus:py-2 focus:text-[var(--ink-0)]">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-10 focus:rounded-[10px] focus:bg-[var(--fg)] focus:px-4 focus:py-2 focus:text-[var(--ink-0)]"
+      >
         {c.a11y.skip}
       </a>
       <div className="wrap flex h-full items-center gap-1">
@@ -39,7 +42,11 @@ export default function Header({ locale: l, page, here }: { locale: Locale; page
               <div className="grid grid-cols-3 gap-x-10 gap-y-10 min-[1800px]:grid-cols-6 min-[1800px]:gap-x-6">
                 {groups.map((g) => (
                   <div key={g}>
-                    <a href={deptHref(l, g)} className="mono block hover:text-[var(--fg)] aria-[current=page]:text-[var(--fg)]" aria-current={here === "/platform/" + g ? "page" : undefined}>
+                    <a
+                      href={deptHref(l, g)}
+                      className="mono block hover:text-[var(--fg)] aria-[current=page]:text-[var(--fg)]"
+                      aria-current={here === "/platform/" + g ? "page" : undefined}
+                    >
                       {c.groups[g].name}
                     </a>
                     <ul className="mt-4 space-y-1">
@@ -67,6 +74,26 @@ export default function Header({ locale: l, page, here }: { locale: Locale; page
                     {cta.label}
                   </Button>
                   {cta.note && <p className="mt-2 text-[13.5px] text-fg-3">{cta.note}</p>}
+                </div>
+                <div>
+                  <a href={path(l, "industries")} className="mono hover:text-[var(--fg)]">
+                    {c.nav.industries}
+                  </a>
+                  <ul className="mt-2">
+                    {site.industries
+                      .filter((x) => x.status === "live")
+                      .map((x) => (
+                        <li key={x.id}>
+                          <a
+                            href={to(l, "/industries/" + x.id)}
+                            className="-mx-2 block rounded-[8px] px-2 py-1.5 text-[14.5px] transition-colors hover:bg-[var(--hover-bg)] aria-[current=page]:text-accent-text"
+                            aria-current={here === "/industries/" + x.id ? "page" : undefined}
+                          >
+                            {x.name[l]}
+                          </a>
+                        </li>
+                      ))}
+                  </ul>
                 </div>
                 <a href={path(l, "platform")} className="link-arrow text-[15px]">
                   {c.mega.overview} · {fill(c.mega.all, { n: num(l, site.modules.length) })}
@@ -100,7 +127,11 @@ export default function Header({ locale: l, page, here }: { locale: Locale; page
           </summary>
           <div className="menu-sheet">
             <nav aria-label={c.a11y.mainNav} className="wrap py-6">
-              <a href={path(l, "platform")} className="flex min-h-14 items-center border-b border-[var(--line)] text-[20px] font-medium" aria-current={cur("platform")}>
+              <a
+                href={path(l, "platform")}
+                className="flex min-h-14 items-center border-b border-[var(--line)] text-[20px] font-medium"
+                aria-current={cur("platform")}
+              >
                 {c.nav.platform}
               </a>
               {groups.map((g) => (
@@ -122,7 +153,12 @@ export default function Header({ locale: l, page, here }: { locale: Locale; page
                 </details>
               ))}
               {links.map((x) => (
-                <a key={x.key} href={x.href} className="flex min-h-14 items-center border-b border-[var(--line)] text-[20px] font-medium" aria-current={cur(x.key)}>
+                <a
+                  key={x.key}
+                  href={x.href}
+                  className="flex min-h-14 items-center border-b border-[var(--line)] text-[20px] font-medium"
+                  aria-current={cur(x.key)}
+                >
                   {x.label}
                 </a>
               ))}
