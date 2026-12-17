@@ -1,7 +1,7 @@
-import { content, path, primaryCta, to, waLink, type Locale } from "@/lib/site";
+import { content, path, to, waLink, type Locale } from "@/lib/site";
 import { site } from "@/site.config";
 import { deptHref, groups } from "./Header";
-import { Button, Logo } from "./ui";
+import { Ctas, Logo } from "./ui";
 
 export const telHref = (phone: string) => "tel:" + phone.replace(/[^+\d]/g, "");
 // WhatsApp and phone are the same number.
@@ -12,9 +12,8 @@ const keep = (s: string) => s.replace(/ /g, "\u00a0").replace(/-/g, "\u2011");
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const linkCls = "inline-flex min-h-9 flex-wrap items-center gap-x-2 gap-y-1 py-0.5 text-[15px] text-fg-2 transition-colors hover:text-[var(--fg)]";
 
-export default function Footer({ locale: l }: { locale: Locale }) {
+export default function Footer({ locale: l, pid }: { locale: Locale; pid: string }) {
   const c = content(l);
-  const cta = primaryCta(l);
   const col = (title: string, items: { label: string; href: string; early?: boolean; ext?: boolean }[], key?: string) => (
     <div key={key ?? title}>
       <h2 className="mono mb-4">{title}</h2>
@@ -37,12 +36,7 @@ export default function Footer({ locale: l }: { locale: Locale }) {
             <Logo />
             <p className="mt-6 max-w-sm text-[22px] leading-snug tracking-[-0.02em]">{c.footer.line}</p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Button href={cta.href}>{cta.label}</Button>
-            <Button href={waLink(c.footer.updatesMessage)} variant="secondary">
-              {c.footer.updatesTitle}
-            </Button>
-          </div>
+          <Ctas l={l} pid={pid} alt={{ label: c.footer.updatesTitle, href: waLink(c.footer.updatesMessage) }} keepAlt />
         </div>
 
         <div className="grid gap-x-8 gap-y-12 pt-16 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[repeat(6,1fr)_1.1fr_1.2fr]">

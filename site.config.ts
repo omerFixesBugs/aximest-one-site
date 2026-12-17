@@ -8,14 +8,17 @@ export const site = {
   // The "Start a demo" form posts its fields (business, name, phone, type, outlets, email, lang)
   // here. Empty → the form opens WhatsApp with the details filled in.
   demoUrl: "",
-  signupLive: false,            // true → CTAs become "Start free trial" → appUrl + "/signup"
+  // "demo": the main button is "Start a demo" (/demo). "signup": it becomes the free trial
+  // (appUrl + /signup) with "No card needed" under it, and the demo moves to the second button.
+  // Keep "demo" until the app's signup is open: the site must not link to /signup before then.
+  ctaMode: "demo" as "demo" | "signup",
   whatsapp: "8801716222093",    // used for wa.me links
   whatsappMessage: { en: "Hi, I'd like a demo of Aximest One.", bn: "আসসালামু আলাইকুম, Aximest One-এর ডেমো দেখতে চাই।" },
   phone: "+880 1716-222093",
   email: "aximestone@gmail.com",
   address: { en: "", bn: "" },
   facebook: "",
-  trialDays: null as number | null,
+  trialDays: 15,
   plans: [
     // modules: ids from `modules` below included in the plan. Empty → the comparison table is hidden.
     { id: "starter", name: "Starter", priceBDT: null as number | null, period: "month", points: { en: [] as string[], bn: [] as string[] }, modules: [] as string[] },

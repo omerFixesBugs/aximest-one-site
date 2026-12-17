@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
-import { content, earlyLink, isExternal, to, type Locale } from "@/lib/site";
+import { content, earlyLink, isExternal, primaryCta, to, type Locale } from "@/lib/site";
 import shots from "@/lib/shots.json";
 import type { Industry, Module } from "@/site.config";
 import { ModuleIcon } from "./icons";
@@ -17,6 +17,30 @@ export function Button({
       {children}
       {icon ?? <ArrowRight className="arr" size={small ? 15 : 17} strokeWidth={1.75} aria-hidden="true" />}
     </a>
+  );
+}
+
+/**
+ * The main button (+ "No card needed" in signup mode) and a second button. `alt` is the page's
+ * own second button; in signup mode the demo takes that place unless `keepAlt`.
+ */
+export function Ctas({
+  l, pid, alt, keepAlt, center, className = "",
+}: { l: Locale; pid: string; alt?: { label: string; href: string; icon?: ReactNode }; keepAlt?: boolean; center?: boolean; className?: string }) {
+  const p = primaryCta(l, pid);
+  const second: { label: string; href: string; icon?: ReactNode } | undefined = keepAlt ? alt : (p.demo ?? alt);
+  return (
+    <div className={className}>
+      <div className={`flex flex-wrap gap-3 ${center ? "justify-center" : ""}`}>
+        <Button href={p.href}>{p.label}</Button>
+        {second && (
+          <Button href={second.href} variant="secondary" icon={second.icon}>
+            {second.label}
+          </Button>
+        )}
+      </div>
+      {p.note && <p className="mt-3 text-[14.5px] text-fg-3">{p.note}</p>}
+    </div>
   );
 }
 

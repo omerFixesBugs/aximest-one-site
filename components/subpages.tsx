@@ -162,6 +162,7 @@ export function DepartmentPage({ locale: l, g }: { locale: Locale; g: Group }) {
     <Frame locale={l} page="platform" here={"/platform/" + g}>
       <PageHero
         l={l}
+        pid={"platform-" + g}
         eyebrow={`${name} · ${fill(d.modules, { n: num(l, mods.length) })}`}
         title={c.story.items[g].title}
         sub={c.groups[g].line}
@@ -262,7 +263,7 @@ export function DepartmentPage({ locale: l, g }: { locale: Locale; g: Group }) {
           ))}
         </ul>
       </section>
-      <FinalCta locale={l} />
+      <FinalCta locale={l} pid={"platform-" + g} />
     </Frame>
   );
 }
@@ -287,6 +288,7 @@ export function IndustriesPage({ locale: l }: { locale: Locale }) {
     <Frame locale={l} page="industries">
       <PageHero
         l={l}
+        pid="industries"
         eyebrow={p.eyebrow}
         title={p.titleA + p.titleGrad + p.titleB}
         sub={p.sub}
@@ -309,7 +311,7 @@ export function IndustriesPage({ locale: l }: { locale: Locale }) {
           ))}
         </ul>
       </section>
-      <FinalCta locale={l} />
+      <FinalCta locale={l} pid="industries" />
     </Frame>
   );
 }
@@ -331,6 +333,7 @@ export function IndustryPage({ locale: l, id }: { locale: Locale; id: string }) 
     <Frame locale={l} page="industries" here={"/industries/" + id}>
       <PageHero
         l={l}
+        pid={"industries-" + id}
         eyebrow={c.industriesPage.eyebrow}
         title={name}
         sub={isEarly ? fill(p.earlyText, { name }) : x.line[l]}
@@ -418,7 +421,7 @@ export function IndustryPage({ locale: l, id }: { locale: Locale; id: string }) 
           ))}
         </ul>
       </section>
-      <FinalCta locale={l} />
+      <FinalCta locale={l} pid={"industries-" + id} />
     </Frame>
   );
 }
@@ -433,6 +436,7 @@ export function HowItWorksPage({ locale: l }: { locale: Locale }) {
     <Frame locale={l} page="how">
       <PageHero
         l={l}
+        pid="how-it-works"
         eyebrow={p.eyebrow}
         title={p.title}
         sub={p.sub}
@@ -492,7 +496,7 @@ export function HowItWorksPage({ locale: l }: { locale: Locale }) {
           </ul>
         </div>
       </section>
-      <FinalCta locale={l} />
+      <FinalCta locale={l} pid="how-it-works" />
     </Frame>
   );
 }
@@ -508,6 +512,7 @@ export function SecurityPage({ locale: l }: { locale: Locale }) {
     <Frame locale={l} page="security">
       <PageHero
         l={l}
+        pid="security"
         eyebrow={p.eyebrow}
         title={p.title}
         sub={p.sub}
@@ -553,7 +558,7 @@ export function SecurityPage({ locale: l }: { locale: Locale }) {
           </ul>
         </div>
       </section>
-      <FinalCta locale={l} />
+      <FinalCta locale={l} pid="security" />
     </Frame>
   );
 }
@@ -580,6 +585,7 @@ export function DemoPage({ locale: l }: { locale: Locale }) {
     <Frame locale={l} page="demo">
       <PageHero
         l={l}
+        pid="demo"
         eyebrow={p.eyebrow}
         title={p.title}
         sub={p.sub}

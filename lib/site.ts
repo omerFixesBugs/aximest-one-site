@@ -40,12 +40,22 @@ export const fill = (s: string, vars: Record<string, string | number>) =>
 
 export const waLink = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
-/** The primary CTA: WhatsApp demo today, signup when signupLive flips. */
-export function primaryCta(l: Locale) {
+/** Page id for utm_campaign: "home", "pricing", "how-it-works", "platform-sell", "industries-fashion"… */
+export const pageId = (page: PageKey, here?: string) => (here ?? slug[page]).slice(1).replace(/\//g, "-") || "home";
+
+type Link = { label: string; href: string };
+
+/**
+ * The main button, by site.ctaMode. "demo": Start a demo. "signup": the free trial, with
+ * "No card needed" (`note`) and the demo as the second button (`demo`).
+ */
+export function primaryCta(l: Locale, pid: string): Link & { note?: string; demo?: Link } {
   const c = content(l);
-  return site.signupLive
-    ? { label: c.cta.trial, href: site.appUrl + "/signup" }
-    : { label: c.cta.demo, href: path(l, "demo") };
+  const demo = { label: c.cta.demo, href: path(l, "demo") };
+  if (site.ctaMode !== "signup") return demo;
+  const q = new URLSearchParams({ lang: l, utm_source: "site", utm_campaign: pid });
+  if (pid === "industries-fashion") q.set("type", "CLOTHING");
+  return { label: fill(c.cta.trial, { n: num(l, site.trialDays) }), href: `${site.appUrl}/signup?${q}`, note: c.cta.noCard, demo };
 }
 
 /** "Join early access" WhatsApp link, prefilled with the module's name. */

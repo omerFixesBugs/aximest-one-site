@@ -1,5 +1,5 @@
 import { Menu, Plus, X } from "lucide-react";
-import { content, fill, num, path, primaryCta, signInUrl, to, type Locale, type PageKey } from "@/lib/site";
+import { content, fill, num, pageId, path, primaryCta, signInUrl, to, type Locale, type PageKey } from "@/lib/site";
 import { site, type Group } from "@/site.config";
 import { Mega, ThemeToggle } from "./scroll";
 import { Button, Icon, Logo } from "./ui";
@@ -9,7 +9,7 @@ export const deptHref = (l: Locale, g: Group) => to(l, "/platform/" + g);
 
 export default function Header({ locale: l, page, here }: { locale: Locale; page: PageKey; here?: string }) {
   const c = content(l);
-  const cta = primaryCta(l);
+  const cta = primaryCta(l, pageId(page, here));
   const links = [
     { key: "industries", label: c.nav.industries, href: path(l, "industries") },
     { key: "how", label: c.nav.howItWorks, href: to(l, "/how-it-works") },
@@ -66,6 +66,7 @@ export default function Header({ locale: l, page, here }: { locale: Locale; page
                   <Button href={cta.href} small className="mt-6 self-start">
                     {cta.label}
                   </Button>
+                  {cta.note && <p className="mt-2 text-[13.5px] text-fg-3">{cta.note}</p>}
                 </div>
                 <a href={path(l, "platform")} className="link-arrow text-[15px]">
                   {c.mega.overview} · {fill(c.mega.all, { n: num(l, site.modules.length) })}
@@ -131,6 +132,7 @@ export default function Header({ locale: l, page, here }: { locale: Locale; page
               <Button href={cta.href} className="mt-6 w-full">
                 {cta.label}
               </Button>
+              {cta.note && <p className="mt-3 text-center text-[14.5px] text-fg-3">{cta.note}</p>}
             </nav>
           </div>
         </details>

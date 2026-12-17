@@ -1,28 +1,27 @@
 import { CheckCircle2, Mail, MapPin, MessageCircle, Phone as PhoneIcon, ArrowRight, FileSpreadsheet, Monitor, Store, Users } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
-import { content, fill, num, primaryCta, to, waLink, type Locale, type PageKey } from "@/lib/site";
+import { content, fill, num, pageId, to, waLink, type Locale, type PageKey } from "@/lib/site";
 import { site } from "@/site.config";
 import { FaqList, FinalCta, Faq, PlanCards, PricingPreview, Testimonials } from "./closing";
 import Footer, { telHref, waDisplay } from "./Footer";
 import Header, { deptHref, groups } from "./Header";
 import { Ai, Bento, Chaos, Cred, DeptPoints, DeptVisual, Hero, HowToStart, Industries, ModuleDirectory, Security, Story } from "./landing";
-import { Button, EarlyJoin, Icon, LinkArrow, ModuleCard, Shot, Words } from "./ui";
+import { Button, Ctas, EarlyJoin, Icon, LinkArrow, ModuleCard, Shot, Words } from "./ui";
 
 export function Frame({ locale, page, here, children }: { locale: Locale; page: PageKey; here?: string; children: ReactNode }) {
   return (
     <>
       <Header locale={locale} page={page} here={here} />
       <main id="main">{children}</main>
-      <Footer locale={locale} />
+      <Footer locale={locale} pid={pageId(page, here)} />
     </>
   );
 }
 
 /** Inner-page hero: text on the left, `aside` (a shot, photo, panel or form) on the right; stacked on phones. */
 export function PageHero({
-  l, eyebrow, title, sub, cta = true, children, aside,
-}: { l: Locale; eyebrow?: ReactNode; title: string; sub: string; cta?: boolean; children?: ReactNode; aside?: ReactNode }) {
-  const p = primaryCta(l);
+  l, pid, eyebrow, title, sub, cta = true, children, aside,
+}: { l: Locale; pid: string; eyebrow?: ReactNode; title: string; sub: string; cta?: boolean; children?: ReactNode; aside?: ReactNode }) {
   return (
     <section className="page-hero relative overflow-hidden pt-[clamp(56px,8vw,128px)] pb-[clamp(64px,8vw,128px)]">
       <div aria-hidden="true" className="hero-glow pointer-events-none absolute -top-[30%] left-1/2 aspect-[2/1] w-[min(140vw,1600px)] -translate-x-1/2" />
@@ -33,11 +32,7 @@ export function PageHero({
             <Words text={title} load />
           </h1>
           <p className="lead mt-8 max-w-2xl">{sub}</p>
-          {cta && (
-            <div className="rise mt-10 flex flex-wrap gap-3">
-              <Button href={p.href}>{p.label}</Button>
-            </div>
-          )}
+          {cta && <Ctas l={l} pid={pid} className="rise mt-10" />}
           {children}
         </div>
         {aside && <div className="rise hero-aside relative min-w-0">{aside}</div>}
@@ -85,7 +80,7 @@ export function Landing({ locale: l }: { locale: Locale }) {
         <PricingPreview locale={l} />
         <Faq locale={l} />
       </div>
-      <FinalCta locale={l} />
+      <FinalCta locale={l} pid="home" />
     </Frame>
   );
 }
@@ -96,7 +91,7 @@ export function PlatformPage({ locale: l }: { locale: Locale }) {
   const p = c.platformPage;
   return (
     <Frame locale={l} page="platform">
-      <PageHero l={l} eyebrow={p.eyebrow} title={p.title} sub={p.sub} aside={<Shot name="overview-dark" alt={c.hero.shotAlt} priority dots className="hero-bleed" />} />
+      <PageHero l={l} pid="platform" eyebrow={p.eyebrow} title={p.title} sub={p.sub} aside={<Shot name="overview-dark" alt={c.hero.shotAlt} priority dots className="hero-bleed" />} />
       <nav aria-label={p.eyebrow} className="wrap border-y border-[var(--line)]">
         <ul className="flex gap-1 overflow-x-auto py-3 [scrollbar-width:none]">
           {groups.map((g) => (
@@ -152,7 +147,7 @@ export function PlatformPage({ locale: l }: { locale: Locale }) {
         );
       })}
       <ModuleDirectory locale={l} />
-      <FinalCta locale={l} />
+      <FinalCta locale={l} pid="platform" />
     </Frame>
   );
 }
@@ -165,13 +160,14 @@ export function PricingPage({ locale: l }: { locale: Locale }) {
   const anyNull = site.plans.some((p) => p.priceBDT === null);
   const faq = [
     { q: f.priceQ, a: anyNull ? f.priceAskA : f.priceSetA },
-    { q: f.trialQ, a: site.trialDays !== null ? fill(f.trialSetA, { n: num(l, site.trialDays) }) : f.trialEarlyA },
+    { q: f.trialQ, a: site.ctaMode === "signup" ? fill(f.trialSetA, { n: num(l, site.trialDays) }) : f.trialEarlyA },
   ];
   const hasTable = site.plans.some((p) => p.modules.length > 0);
   return (
     <Frame locale={l} page="pricing">
       <PageHero
         l={l}
+        pid="pricing"
         title={pp.titleA + pp.titleGrad + pp.titleB}
         sub={pp.sub}
         cta={false}
@@ -183,7 +179,7 @@ export function PricingPage({ locale: l }: { locale: Locale }) {
         }
       />
       <section className="wrap pb-16" aria-label={c.pricing.title}>
-        <PlanCards locale={l} />
+        <PlanCards locale={l} pid="pricing" />
       </section>
       <section className="paper section" aria-labelledby="compare-title">
         <div className="wrap">
@@ -245,7 +241,7 @@ export function PricingPage({ locale: l }: { locale: Locale }) {
         </h2>
         <FaqList items={faq} />
       </section>
-      <FinalCta locale={l} />
+      <FinalCta locale={l} pid="pricing" />
     </Frame>
   );
 }
@@ -267,6 +263,7 @@ export function ContactPage({ locale: l }: { locale: Locale }) {
     <Frame locale={l} page="contact">
       <PageHero
         l={l}
+        pid="contact"
         title={p.title}
         sub={p.sub}
         cta={false}
@@ -321,7 +318,7 @@ export function ContactPage({ locale: l }: { locale: Locale }) {
           </div>
         )}
       </section>
-      <FinalCta locale={l} />
+      <FinalCta locale={l} pid="contact" />
     </Frame>
   );
 }

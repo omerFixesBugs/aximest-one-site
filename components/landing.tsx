@@ -2,19 +2,18 @@ import {
   ArrowDown, ArrowRight, BadgePercent, CircleCheck, FileSpreadsheet, History, KeyRound, Lock, ShieldCheck, Wallet,
 } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
-import { content, fill, num, path, primaryCta, to, type Locale } from "@/lib/site";
+import { content, fill, num, path, to, type Locale } from "@/lib/site";
 import { site, type Group } from "@/site.config";
 import { deptHref, groups } from "./Header";
 import { AiChat, SocialPost, StoreCard, Studio } from "./mockups";
 import { FilterChips, ScrollSection } from "./scroll";
-import { Button, EarlyJoin, Icon, IndustryCard, LinkArrow, ModuleCard, Photo, Reveal, SectionHead, Shot, Words } from "./ui";
+import { Ctas, EarlyJoin, Icon, IndustryCard, LinkArrow, ModuleCard, Photo, Reveal, SectionHead, Shot, Words } from "./ui";
 
 const mod = (id: string) => site.modules.find((m) => m.id === id)!;
 
 /* 1. Hero: the real Overview, tilted, straightening and growing as you scroll */
 export function Hero({ locale: l }: { locale: Locale }) {
   const c = content(l);
-  const cta = primaryCta(l);
   const frag = (style: CSSProperties, children: ReactNode, cls = "") => (
     <div className={`frag ${cls}`} style={style} aria-hidden="true">
       <div className="card flex items-center gap-3 px-3.5 py-2.5 text-[13px] shadow-[0_24px_60px_-20px_rgb(0_0_0/0.9)] md:px-4 md:py-3 md:text-[15px]">{children}</div>
@@ -33,12 +32,7 @@ export function Hero({ locale: l }: { locale: Locale }) {
           <Words text={c.hero.title} load />
         </h1>
         <p className="lead mx-auto mt-8 max-w-[40rem]">{c.hero.sub}</p>
-        <div className="rise mt-10 flex flex-wrap justify-center gap-3">
-          <Button href={cta.href}>{cta.label}</Button>
-          <Button href={path(l, "platform")} variant="secondary">
-            {c.cta.explore}
-          </Button>
-        </div>
+        <Ctas l={l} pid="home" center alt={{ label: c.cta.explore, href: path(l, "platform") }} className="rise mt-10" />
       </div>
       <div className="hero-stage wrap-shot mt-14 pb-[clamp(64px,10vw,160px)] md:mt-20">
         <div className="hero-shot glow relative mx-auto max-w-[1368px]">
@@ -369,7 +363,7 @@ export function Industries({ locale: l }: { locale: Locale }) {
 /* 9. How it starts (paper): three large numbered steps with a photo */
 export function HowToStart({ locale: l }: { locale: Locale }) {
   const c = content(l);
-  const steps = site.signupLive ? c.start.stepsSignup : c.start.steps;
+  const steps = site.ctaMode === "signup" ? c.start.stepsSignup : c.start.steps;
   return (
     <section className="section" aria-labelledby="start-title">
       <div className="wrap grid items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-24">

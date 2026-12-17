@@ -62,7 +62,8 @@ const en = {
   } as Record<string, { name: string; line: string }>,
   cta: {
     demo: "Start a demo",
-    trial: "Start free trial",
+    trial: "Start your {n}-day free trial",
+    noCard: "No card needed",
     explore: "Explore the platform",
     joinEarly: "Join early access",
     seePlatform: "See the whole platform",
@@ -210,8 +211,8 @@ const en = {
       { title: "Start selling", text: "Your team sells; you watch the numbers live." },
     ],
     stepsSignup: [
-      { title: "Sign up", text: "Create your business account." },
-      { title: "Set up with the wizard", text: "Products, outlets and staff, step by step." },
+      { title: "Sign up with your phone", text: "Create your business account with your phone number." },
+      { title: "Set up your shop with the guide", text: "The setup guide takes you through products, outlets and staff, step by step." },
       { title: "Start selling", text: "Your team sells; you watch the numbers live." },
     ],
     photoAlt: "A shop owner setting up products on a laptop.",

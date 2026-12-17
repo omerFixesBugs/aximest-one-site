@@ -35,7 +35,7 @@ npm run typecheck
 - **A module or industry ships:** change its `status` from `"early"` to `"live"` in `site.config.ts`. Its "Join early access" link disappears everywhere. (The Ready / Early access tags were removed site-wide on Omer's request, 2026-12-17.) Never write "coming soon": "Early access" is the only wording. When an **industry** goes live, also add its `workflows` and `modules` under `industryPage` in both content files (its page needs them).
 - **New module:** add an entry to `modules` (pick a lucide icon and add its import to `components/icons.tsx`). The stats count updates by itself.
 - **Plan comparison:** list module ids in `plans[].modules`. Once any plan has modules, `/pricing` shows the comparison table instead of the module list.
-- **Self signup goes live:** set `signupLive: true`. Every CTA becomes "Start free trial", linking to `appUrl + "/signup"`, and "How you start" switches to the signup steps.
+- **Self signup goes live:** set `ctaMode: "signup"` in `site.config.ts`. The main button everywhere becomes "Start your {trialDays}-day free trial" with "No card needed" under it, linking to `appUrl/signup?lang=<en|bn>&utm_source=site&utm_campaign=<page id>` (plus `&type=CLOTHING` from the fashion industry page only). "Start a demo" becomes the second button, "How it starts" shows the signup steps, and the pricing cards and FAQ mention the trial. Keep `"demo"` until the app's signup is open.
 - **Prices or trial decided:** fill `priceBDT`, `points` and `trialDays`. A `null` price shows "Ask us".
 - **Testimonials:** add entries to `testimonials.items` in both content files, with `permission: true`. Real quotes only.
 - **Terms and Privacy:** put their URLs in `legal`. The footer links appear only when they are set.

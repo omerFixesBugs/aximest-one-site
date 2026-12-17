@@ -1,7 +1,7 @@
 import { Check, MessageCircle, Plus } from "lucide-react";
-import { content, fill, num, path, primaryCta, taka, waLink, type Locale } from "@/lib/site";
+import { content, fill, num, path, taka, waLink, type Locale } from "@/lib/site";
 import { site } from "@/site.config";
-import { Button, LinkArrow, Reveal, SectionHead, Words } from "./ui";
+import { Ctas, LinkArrow, Reveal, SectionHead, Words } from "./ui";
 
 /* 11. Testimonials: hidden until a real entry with permission exists */
 export function Testimonials({ locale: l }: { locale: Locale }) {
@@ -26,16 +26,15 @@ export function Testimonials({ locale: l }: { locale: Locale }) {
 }
 
 /* 12. Pricing: plan cards from config; null price → "Ask us". The second plan is the dark one. */
-export function PlanCards({ locale: l }: { locale: Locale }) {
+export function PlanCards({ locale: l, pid }: { locale: Locale; pid: string }) {
   const c = content(l);
-  const cta = primaryCta(l);
   return (
     <>
       <div className="grid gap-4 md:grid-cols-2">
         {site.plans.map((p, i) => {
           const hi = i === 1;
           return (
-            <Reveal i={i} key={p.id} className={hi ? "rounded-[20px] bg-ink-1 text-[#f4f4f2] [--fg:#f4f4f2] [--fg-2:#a1a4b3] [--fg-3:#7c8093] [--line:rgb(255_255_255/0.1)]" : "card"}>
+            <Reveal i={i} key={p.id} className={hi ? "noir rounded-[20px]" : "card"}>
               <div className={`flex h-full flex-col p-8 md:p-10 ${hi ? "glow" : ""}`}>
                 <h3 className="mono">{p.name}</h3>
                 {p.priceBDT === null ? (
@@ -49,7 +48,7 @@ export function PlanCards({ locale: l }: { locale: Locale }) {
                     <span className="text-fg-2">{c.pricing.per[p.period] ?? ""}</span>
                   </p>
                 )}
-                {site.trialDays !== null && <p className="mono mt-4">{fill(c.pricing.trial, { n: num(l, site.trialDays) })}</p>}
+                {site.ctaMode === "signup" && <p className="mono mt-4">{fill(c.pricing.trial, { n: num(l, site.trialDays) })}</p>}
                 {p.points[l].length > 0 && (
                   <ul className="mt-6 space-y-2">
                     {p.points[l].map((pt) => (
@@ -60,16 +59,8 @@ export function PlanCards({ locale: l }: { locale: Locale }) {
                     ))}
                   </ul>
                 )}
-                <div className="mt-auto pt-10">
-                  {hi ? (
-                    // The dark card sits on paper, so its button is the dark-section (off-white) one.
-                    <a href={cta.href} target="_blank" rel="noopener noreferrer" className="btn bg-[#f4f4f2] text-[#0d0d0e] shadow-[inset_0_1px_0_#fff] hover:-translate-y-px hover:shadow-[inset_0_1px_0_#fff,0_10px_40px_-10px_rgb(91_92_246/0.7)]">
-                      {cta.label}
-                    </a>
-                  ) : (
-                    <Button href={cta.href}>{cta.label}</Button>
-                  )}
-                </div>
+                {/* The dark card is .noir, so its buttons take the dark-section colours. */}
+                <Ctas l={l} pid={pid} className="mt-auto pt-10" />
               </div>
             </Reveal>
           );
@@ -97,7 +88,7 @@ export function PricingPreview({ locale: l }: { locale: Locale }) {
   return (
     <section id="pricing" className="wrap section !pt-0" aria-labelledby="pricing-title">
       <SectionHead id="pricing-title" eyebrow={c.pricing.eyebrow} title={c.pricing.title} sub={site.plans.some((p) => p.priceBDT !== null) ? c.pricing.sub : undefined} />
-      <PlanCards locale={l} />
+      <PlanCards locale={l} pid="home" />
       <div className="mt-6">
         <LinkArrow href={path(l, "pricing")}>{c.cta.compare}</LinkArrow>
       </div>
@@ -152,9 +143,8 @@ export function Faq({ locale: l }: { locale: Locale }) {
 }
 
 /* 14. Final CTA: a near-black stage, the symbol as a thin glowing outline with a slow beam */
-export function FinalCta({ locale: l }: { locale: Locale }) {
+export function FinalCta({ locale: l, pid }: { locale: Locale; pid: string }) {
   const c = content(l);
-  const cta = primaryCta(l);
   return (
     <section id="demo" className="noir relative isolate overflow-hidden py-[clamp(120px,16vw,280px)]" aria-labelledby="final-title">
       <div aria-hidden="true" className="absolute top-1/2 left-1/2 -z-10 aspect-[78/90] h-[min(120vw,1100px)] -translate-x-1/2 -translate-y-1/2 md:left-[72%]">
@@ -170,12 +160,12 @@ export function FinalCta({ locale: l }: { locale: Locale }) {
         <h2 id="final-title" className="h-hero max-w-[12ch]">
           <Words text={c.final.title} />
         </h2>
-        <div className="mt-12 flex flex-wrap gap-3">
-          <Button href={cta.href}>{cta.label}</Button>
-          <Button href={waLink(site.whatsappMessage[l])} variant="secondary" icon={<MessageCircle size={17} strokeWidth={1.5} aria-hidden="true" />}>
-            {c.final.whatsapp}
-          </Button>
-        </div>
+        <Ctas
+          l={l}
+          pid={pid}
+          alt={{ label: c.final.whatsapp, href: waLink(site.whatsappMessage[l]), icon: <MessageCircle size={17} strokeWidth={1.5} aria-hidden="true" /> }}
+          className="mt-12"
+        />
         <p className="mono mt-6">{c.final.note}</p>
       </div>
     </section>
