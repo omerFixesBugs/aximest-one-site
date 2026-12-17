@@ -1,12 +1,15 @@
-import { Outfit } from "next/font/google";
+import { Geist_Mono, Outfit } from "next/font/google";
 import localFont from "next/font/local";
 
 export const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500"],
   variable: "--font-outfit",
   display: "swap",
 });
+
+// Eyebrows, labels, tags and specs (BRIEF-v3 §1).
+export const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 // Self-hosted so we can set size-adjust and the brief's unicode-range (next/font/google can't).
 // Two identical instances (font options must be literals): /bn preloads it to avoid layout shift,

@@ -1,6 +1,6 @@
 # aximestone.com
 
-The marketing site for Aximest One. A fully static Next.js export: English at `/`, Bangla at `/bn`. The brief is [BRIEF-v2.md](BRIEF-v2.md) (it replaces most of [BRIEF.md](BRIEF.md)). Pages: `/`, `/platform`, `/industries`, `/pricing`, `/contact`, each also under `/bn`. `/clothing` redirects to `/industries#fashion`.
+The marketing site for Aximest One. A fully static Next.js export: English at `/`, Bangla at `/bn`. The brief is [BRIEF-v3.md](BRIEF-v3.md) ("Noir"; it replaces [BRIEF-v2.md](BRIEF-v2.md) §3–§5, and v2 replaces most of [BRIEF.md](BRIEF.md)). Pages: `/`, `/platform`, `/industries`, `/pricing`, `/contact`, each also under `/bn`. `/clothing` redirects to `/industries#fashion`.
 
 ## Run and build
 
@@ -19,7 +19,9 @@ npm run typecheck
 | Contact details, prices, trial, modules, industries | `site.config.ts` |
 | All English copy | `content/en.ts` |
 | All Bangla copy | `content/bn.ts` (must have the same shape as `en.ts`; `tsc` fails if a string is missing) |
-| Product mockups (one component each, easy to swap for real screenshots) | `components/mockups.tsx` |
+| Real app screenshots: sources `assets/app-shots/*.png`, exported by `node scripts/shots.mjs` to `public/shots/` (1x, `@2x`, 800 px) and `lib/shots.json` | `scripts/shots.mjs` |
+| Coded mockups, only for early-access modules | `components/mockups.tsx` |
+| Scroll-linked sections, mega-menu, filter chips, AI typing (client) | `components/scroll.tsx` |
 | Landing sections | `components/landing.tsx`, `components/closing.tsx` |
 | Pages | `components/pages.tsx` |
 | Module icons (lucide names used in config) | `components/icons.tsx` |
@@ -51,7 +53,7 @@ npm run typecheck
 
 ## Performance budget
 
-Lighthouse mobile 90+ on `/` and `/bn` (photos and motion cost a few points), and 100 for Accessibility and SEO. This replaces the brief's 80 KB JavaScript line: Next.js and React's own runtime is about 180 KB gzipped, and we don't strip it after the build.
+Lighthouse mobile 85+ on `/` and `/bn` (BRIEF-v3 §5), and 100 for Accessibility and SEO. This replaces the brief's 80 KB JavaScript line: Next.js and React's own runtime is about 180 KB gzipped, and we don't strip it after the build.
 
 ## Deploy (Netlify or Cloudflare Pages)
 
@@ -72,8 +74,10 @@ Only touch the root (`aximestone.com`) and `www`:
 
 ## Motion
 
-CSS does the aurora, floating cards, marquee and scroll reveals; `components/Enhance.tsx` adds the count-ups and hero parallax. `motion` is used only for the sliding pill in the feature tabs, and its features load lazily. With `prefers-reduced-motion` everything is static.
+`ScrollSection` (`components/scroll.tsx`) uses `motion`'s `useScroll` to write the section's scroll progress to the CSS variable `--p`; CSS does the rest (hero tilt, departments story crossfade, chaos merge, industries gallery). The server HTML is already the designed static state, so `prefers-reduced-motion` and phones (no pinning below 768 px) just ignore `--p`. `components/Enhance.tsx` handles reveals, the card spotlight and Lenis smooth scrolling (loaded when idle, never under reduced motion or on touch screens).
+
+**Sharper screenshots:** drop a 2x export next to the original as `assets/app-shots/<file>@2x.png` and run `node scripts/shots.mjs`; the `@2x` files pick it up with no code change. Shots are never shown wider than their own pixels.
 
 ## Fonts
 
-Outfit comes from `next/font/google`. Hind Siliguri (Bengali subset, SIL Open Font License) is self-hosted in `assets/fonts/` so it can use `size-adjust: 108.5%` and the brief's `unicode-range`. It is preloaded on `/bn` pages only (`app/(bn)/bn/layout.tsx`). `assets/og/` holds Outfit TTFs for the OG image.
+Outfit and Geist Mono (eyebrows, labels, tags) come from `next/font/google`. Hind Siliguri (Bengali subset, SIL Open Font License) is self-hosted in `assets/fonts/` so it can use `size-adjust: 108.5%` and the brief's `unicode-range`. It is preloaded on `/bn` pages only (`app/(bn)/bn/layout.tsx`). `assets/og/` holds Outfit TTFs for the OG image.

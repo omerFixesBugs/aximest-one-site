@@ -1,4 +1,4 @@
-// All English copy (v2). Module and industry names and one-liners live in site.config.ts.
+// All English copy (v3). Module and industry names and one-liners live in site.config.ts.
 // Rules: early modules/industries are never presented as available today, and the only
 // wording for them is "Early access". No invented numbers, testimonials, logos or ratings.
 // bn.ts must have exactly the same shape (enforced by the Content type).
@@ -37,8 +37,17 @@ const en = {
     mainNav: "Main",
     switchTo: "বাংলায় দেখুন",
     mockupNote: "Illustration with sample data.",
+    filter: "Filter modules by department",
+    openMenu: "Platform menu",
   },
-  nav: { platform: "Platform", industries: "Industries", pricing: "Pricing", contact: "Contact", signIn: "Sign in" },
+  nav: { platform: "Platform", industries: "Industries", pricing: "Pricing", contact: "Contact", signIn: "Sign in", howItWorks: "How it works", security: "Security" },
+  mega: {
+    overview: "Platform overview",
+    all: "All {n} modules",
+    featEyebrow: "Private demo",
+    featTitle: "See Aximest One in 2 minutes",
+    featText: "We show you the whole platform with your kind of products.",
+  },
   groups: {
     sell: { name: "Sell", line: "Checkout, offers and labels" },
     stock: { name: "Stock", line: "Inventory, outlets and suppliers" },
@@ -48,7 +57,7 @@ const en = {
     ai: { name: "AI", line: "Answers and content, by AI" },
   } as Record<string, { name: string; line: string }>,
   cta: {
-    demo: "Book a free demo",
+    demo: "Book a private demo",
     trial: "Start free trial",
     explore: "Explore the platform",
     joinEarly: "Join early access",
@@ -62,33 +71,26 @@ const en = {
   industryMessage: "Hi, my business type is {name}. I'd like early access to Aximest One.",
 
   hero: {
-    announcement: "Early access: Social Autopilot, posts that write themselves",
-    titleA: "Run your ",
-    titleGrad: "entire business",
-    titleB: " from one place.",
+    eyebrow: "Aximest One · Business operating system",
+    title: "The operating system for your entire business.",
     sub: "Sales, stock, accounts, customers and staff, every branch, one beautiful platform. Know your profit live, from anywhere.",
-    small: ["Setup with our team", "English & বাংলা", "Phone, tablet or PC"],
-    floats: {
-      sale: "Sale complete",
-      low: "3 left · reorder?",
-      due: "Due received",
-      ai: "AI: today's best seller is the Cotton Panjabi.",
-    },
-    mockAlt:
-      "The Aximest One Overview in a browser: today's sales of ৳84,250, a weekly sales chart, sales by outlet and low-stock items.",
+    floats: { sale: "Sale complete", low: "3 left", lowItem: "Cotton shirt · M", due: "Due received" },
+    shotAlt:
+      "The Aximest One Overview in dark mode: sales today ৳5,150, profit for the day ৳2,990.70, sales over the last 7 days, how the money came in, top products and items running low.",
   },
-  stats: {
-    label: "Aximest One in numbers",
+  cred: {
+    label: "Aximest One at a glance",
     modules: "modules",
-    modulesNote: "including {n} in early access",
-    login: "login",
-    languages: "languages",
-    installs: "installs",
+    early: "including {n} in early access",
+    login: "One login",
+    langs: "English & বাংলা",
+    cloud: "100% cloud",
   },
-  apps: {
-    eyebrow: "The platform",
-    title: "One platform. Every part of your business.",
+  directory: {
+    eyebrow: "All modules",
+    title: "Everything you need. Nothing you don't.",
     sub: "Pick up what you need today. Everything works together, with one login.",
+    all: "All",
   },
   chaos: {
     eyebrow: "Replace the chaos",
@@ -97,9 +99,10 @@ const en = {
     chips: ["Khata", "Excel sheets", "A separate POS", "Facebook page", "WhatsApp groups", "Accountant's notebook"],
     card: "Every sale, item, taka and customer, in one login.",
   },
-  tabs: {
-    eyebrow: "How it works",
-    title: "Everything your business does, in one flow.",
+  story: {
+    eyebrow: "The platform",
+    title: "One system. Every department.",
+    explore: "Explore {name}",
     items: {
       sell: {
         label: "Sell",
@@ -128,7 +131,7 @@ const en = {
           "Reports for sales, dues and stock, exported to Excel",
         ],
       },
-      customers: {
+      people: {
         label: "Customers",
         title: "Every customer, every due, remembered.",
         points: [
@@ -163,21 +166,19 @@ const en = {
     eyebrow: "Built for the real day",
     title: "The details that save your day.",
     tiles: {
-      profit: { title: "Your live profit, on your phone", text: "Today's sales, profit and dues, from anywhere." },
+      profit: { title: "Live profit, on your phone", text: "Today's sales, profit and dues, from anywhere." },
       sizes: { title: "Every size and colour", text: "One product, every variant, with its own stock." },
+      payments: { title: "Split payments", text: "Cash, bKash, Nagad and card, in one sale." },
       transfers: { title: "Transfers between branches", text: "Send from one outlet, receive by scan at the other." },
-      dues: { title: "Dues you never forget", text: "Every customer's বাকি, with reminders in the app.", early: "Automatic SMS & WhatsApp reminders" },
-      staff: { title: "Staff under control", text: "Roles, cashier PINs and an audit trail of sensitive actions." },
+      audit: { title: "An audit trail", text: "Voids, discounts, price changes and refunds, logged with who and when." },
       offers: { title: "Offers that apply themselves", text: "Percent off, buy X get Y, bundles and gifts." },
       excel: { title: "Excel import, with our help", text: "Bring products and opening stock in from Excel or CSV." },
-      labels: { title: "Barcode labels", text: "Print a label with size and price for every item." },
+      labels: { title: "Barcode labels", text: "Name, size or colour and price, on a label printer or an A4 sheet." },
     },
   },
   ai: {
     eyebrow: "AI, inside",
-    titleA: "Your business, with an ",
-    titleGrad: "AI team",
-    titleB: " inside.",
+    title: "Your business, with an AI team inside.",
     sub: "These modules are in early access. Join now and shape them with us.",
   },
   industries: {
@@ -192,10 +193,9 @@ const en = {
       { title: "Roles and permissions", text: "Owner, manager, cashier and online staff each see only what they should." },
       { title: "Counter-only PINs", text: "Cashiers sign in with a PIN, only on the counters you register." },
       { title: "Audit trail", text: "Voids, discounts, price changes, stock edits and refunds are logged." },
-      { title: "Your data, kept separate", text: "Each business's data is kept apart from every other." },
-      { title: "Daily backups", text: "Your data is backed up every day." },
-      { title: "Open it anywhere", text: "It runs in the cloud: check your business from wherever you are." },
+      { title: "Your data, separate and backed up", text: "Each business's data is kept apart from every other, and backed up every day." },
     ],
+    more: "How we keep it safe",
   },
   start: {
     eyebrow: "Getting started",
@@ -211,6 +211,7 @@ const en = {
       { title: "Start selling", text: "Your team sells; you watch the numbers live." },
     ],
     photoAlt: "A shop owner setting up products on a laptop.",
+    more: "How it works",
   },
   testimonials: {
     title: "From businesses using Aximest One",
@@ -286,8 +287,9 @@ const en = {
     industriesEarly: "In early access: {list}. Join early access and we'll be in touch.",
   },
   final: {
-    title: "Ready to run everything from one place?",
-    whatsapp: "WhatsApp",
+    title: "Run everything from one place.",
+    whatsapp: "Talk on WhatsApp",
+    note: "Private onboarding with our team",
   },
   footer: {
     line: "The all-in-one business platform.",
@@ -315,12 +317,8 @@ const en = {
   },
   platformPage: {
     eyebrow: "The platform",
-    titleA: "Every module your business needs, ",
-    titleGrad: "one login",
-    titleB: ".",
+    title: "Every department of your business, on one platform.",
     sub: "Start with what you need. Add the rest as you grow. It all shares the same products, customers and numbers.",
-    cashierAlt: "A salesman at a shop counter.",
-    warehouseAlt: "Workers in a warehouse aisle.",
   },
   industriesPage: {
     eyebrow: "Industries",
@@ -344,61 +342,6 @@ const en = {
   },
   mock: {
     shop: "Sample Fashion",
-    url: "app.aximestone.com",
-    nav: ["Overview", "Sell", "Stock", "Money", "People"],
-    dash: {
-      title: "Overview",
-      todaySales: "Today's sales",
-      profit: "Profit",
-      dues: "Dues",
-      orders: "Orders",
-      chart: "Sales this week",
-      days: ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"],
-      outlets: "By outlet",
-      outletNames: ["Dhanmondi", "Mirpur", "Uttara"],
-      low: "Running low",
-      lowItems: [
-        { name: "Cotton shirt · M", left: "3 left" },
-        { name: "Denim jeans · 32", left: "2 left" },
-      ],
-    },
-    register: {
-      search: "Scan or search",
-      products: [
-        { name: "Cotton shirt", price: 1650 },
-        { name: "Panjabi", price: 3250 },
-        { name: "Denim jeans", price: 2520 },
-        { name: "Polo tee", price: 950 },
-        { name: "Kurti", price: 1800 },
-        { name: "Chino pants", price: 2200 },
-      ],
-      current: "Current sale",
-      lines: [
-        { name: "Cotton shirt", variant: "M · Blue", price: 1650 },
-        { name: "Panjabi", variant: "L", price: 3250 },
-        { name: "Denim jeans", variant: "32", price: 2520 },
-      ],
-      total: "Total",
-      charge: "Charge",
-    },
-    phone: {
-      title: "Overview",
-      todaySales: "Today's sales",
-      target: "70% of ৳1,20,000",
-      pills: ["3 left", "Due ৳1,200"],
-    },
-    customers: {
-      title: "Customers",
-      due: "Due",
-      list: [
-        { name: "Rahim Traders", due: 12000 },
-        { name: "Nusrat J.", due: 3400 },
-        { name: "Karim & Sons", due: 1200 },
-      ],
-      remind: "Remind",
-    },
-    matrix: { product: "Cotton shirt", size: "Size", colours: ["Blue", "White", "Black"], soldOut: "Sold out" },
-    transfer: { title: "Transfer", route: "Dhanmondi → Mirpur", items: "24 items", status: "In transit" },
     chat: {
       title: "AI Business Assistant",
       q: "How much profit did Dhanmondi make this week?",

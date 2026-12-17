@@ -23,6 +23,9 @@ export function path(l: Locale, page: PageKey, hash = "") {
   return (p || "/") + hash;
 }
 
+/** Session-2 routes (department, industry, how-it-works, security pages): ("bn","/platform/sell") → "/bn/platform/sell". */
+export const to = (l: Locale, p: string) => (l === "bn" ? "/bn" : "") + p;
+
 /** ৳ + en-IN lakh grouping: 125000 → "৳1,25,000". */
 export const taka = (n: number) => "৳" + n.toLocaleString("en-IN");
 
