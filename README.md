@@ -49,7 +49,7 @@ Every colour token in `app/globals.css` is written once as `light-dark(light, da
 - `demoUrl`: empty, so the "Start a demo" form (`/demo`) opens WhatsApp with the visitor's details filled in. Set it to the Aximest One app's endpoint and the form posts its fields there instead (`business`, `name`, `phone`, `type`, `outlets`, `email`, `lang`).
 - `address.en` / `address.bn`: empty, so the office block and map link are hidden
 - `facebook`: empty, so the Facebook links are hidden
-- `trialDays`: `null`, so the trial line is hidden
+- `trialDays`: 15 (only shown when `ctaMode` is `"signup"`)
 - `plans[].priceBDT`, `plans[].points` and `plans[].modules`: `null` / empty, so the cards show "Ask us" and `/pricing` lists the modules instead of a comparison table
 - `legal.terms` / `legal.privacy`: empty, so the links are hidden
 

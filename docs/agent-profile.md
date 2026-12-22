@@ -1,7 +1,7 @@
 # Agent profile: Aximest One marketing site
 
 - **Stage:** L3, public marketing site for a paid product (no user data, no auth, no payments on the site).
-- **Flags:** `public ui render` (static export; WhatsApp links only, no forms or backend).
+- **Flags:** `public ui render` (static export, no backend; the /demo form opens WhatsApp until `demoUrl` is set).
 - **Stack:** Next.js 16 static export (`output: "export"`), React 19, Tailwind 4, `motion`, `lenis`, lucide-react.
 - **Source dirs:** `app components content lib scripts site.config.ts`.
 - **Briefs:** BRIEF-v3.md ("Noir") replaces BRIEF-v2.md §3–§5; v2 §1, §2, §6, §7 and BRIEF.md §2, §6 still apply.

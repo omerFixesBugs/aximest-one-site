@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "app/globals.css"
+        ],
+        "createdAt": "2026-12-17T10:05:46.086Z",
+        "reason": "BRIEF-v2 §4 requires gradient key phrases in headlines (user's brief)"
+      }
+    ]
+  }
+}
